@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض Dev Fact Software إلى المهندس إسلام ذكي</title>
+<meta name="robots" content="noindex">
+<script defer src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- CSS core ---------- */
+:root{
+  /* brand */
+  --obsidian:#0B0F19; --alabaster:#F8FAFC; --amber:#D97706; --emerald:#10B981;
+  /* derived */
+  --obsidian-2:#131A28; --obsidian-3:#1C2536; --alabaster-2:#EEF2F6; --white:#FFFFFF;
+  --ink-2:#334155; --ink-3:#526077; --mist:#CBD5E1; --mist-2:#94A3B8;
+  --amber-ink:#92400E; --amber-light:#FBBF24; --amber-hover:#F59E0B; --amber-wash:#FEF6E7;
+  --emerald-ink:#065F46; --emerald-light:#34D399; --emerald-wash:#E9F9F2;
+  --danger:#B42318; --danger-light:#FDA29B;
+  /* semantic, light surface */
+  --bg:var(--alabaster); --surface:var(--white); --sunken:var(--alabaster-2);
+  --fg:var(--obsidian); --fg-2:var(--ink-2); --fg-3:var(--ink-3);
+  --accent-text:var(--amber-ink); --ok-text:var(--emerald-ink); --err-text:var(--danger);
+  --rule:#D5DCE5; --ctl:#768499; --focus:var(--obsidian);
+  /* shape */
+  --r-1:2px; --r-2:4px; --cut:14px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  --gutter:clamp(16px,4vw,40px); --section:clamp(56px,9vw,112px); --maxw:1200px;
+  /* type and motion */
+  --f-ar:"Cairo",Tahoma,sans-serif; --f-en:"Plus Jakarta Sans",system-ui,sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --t1:140ms; --t2:220ms; --t3:420ms; --ease:cubic-bezier(.2,.7,.2,1);
+  --dir:1; --start:left; --end:right;
+}
+[dir=rtl]{--dir:-1; --start:right; --end:left}
+.on-dark{
+  --bg:var(--obsidian); --surface:var(--obsidian-2); --sunken:var(--obsidian-3);
+  --fg:var(--alabaster); --fg-2:var(--mist); --fg-3:var(--mist-2);
+  --accent-text:var(--amber-light); --ok-text:var(--emerald-light); --err-text:var(--danger-light);
+  --rule:#2B3649; --focus:var(--amber-light);
+  background:var(--bg); color:var(--fg);
+}
+html{scroll-behavior:smooth; scroll-padding-top:80px; -webkit-text-size-adjust:100%}
+.df{margin:0; background:var(--bg); color:var(--fg); overflow-wrap:break-word}
+[x-cloak]{display:none!important}
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter)}
+.section{padding-block:var(--section)}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.skip{position:absolute; inset-inline-start:8px; top:-60px; z-index:99; background:var(--obsidian); color:var(--alabaster); padding:12px 16px} .skip:focus{top:8px}
+/* type: Latin defaults, Arabic overrides */
+.df{font-family:var(--f-en); font-size:1rem; line-height:1.6}
+.t-display{font-size:clamp(2.25rem,6vw,4.25rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; text-wrap:balance} .t-h2{font-size:clamp(1.625rem,3.4vw,2.5rem); line-height:1.15; font-weight:700; letter-spacing:-.015em; text-wrap:balance} .t-h3{font-size:1.25rem; line-height:1.3; font-weight:700}
+.t-lead{font-size:clamp(1.0625rem,1.5vw,1.25rem); line-height:1.6; color:var(--fg-2); max-width:62ch} .t-small{font-size:.875rem; line-height:1.55; color:var(--fg-2)} .t-tag{font-size:.8125rem; line-height:1.5; font-weight:600; color:var(--fg-3)}
+[lang=en]{font-family:var(--f-en)} [lang=ar]{font-family:var(--f-ar)}
+html[lang=ar] .df{font-family:var(--f-ar); line-height:1.85}
+:is(.t-display,.t-h2,.t-h3,.t-lead,.t-small,.t-tag,.btn):lang(ar){letter-spacing:0}
+.t-display:lang(ar){font-size:clamp(2rem,5.4vw,3.75rem); line-height:1.35} .t-h2:lang(ar){font-size:clamp(1.5rem,3.2vw,2.25rem); line-height:1.45} .t-h3:lang(ar){line-height:1.6} .t-lead:lang(ar){line-height:1.9} .t-small:lang(ar),.t-tag:lang(ar){font-size:.9375rem; line-height:1.8}
+.num{font-family:var(--f-num); font-variant-numeric:tabular-nums; letter-spacing:0; unicode-bidi:isolate; white-space:nowrap}
+.link{color:var(--accent-text); text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px}
+.icon{width:20px; height:20px; stroke-width:1.75; flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:10px 22px; border:1px solid var(--ctl); border-radius:var(--r-1); background:transparent; color:var(--fg); font-weight:700; font-size:1rem; line-height:1.4; text-align:center; text-decoration:none; cursor:pointer; transition:transform var(--t1) var(--ease)}
+.btn:hover{border-color:var(--fg)} .btn:active{transform:translateY(1px)} .btn--primary{background:var(--amber); border-color:var(--amber); color:var(--obsidian)} .btn--primary:hover{background:var(--amber-hover); border-color:var(--amber-hover)}
+.btn--wa{background:var(--emerald); border-color:var(--emerald); color:var(--obsidian)} .btn--wa:hover{background:var(--emerald-light); border-color:var(--emerald-light)} .btn[disabled]{background:var(--sunken); border-color:var(--rule); color:var(--fg-3); cursor:not-allowed} .btn--icon{width:44px; min-height:44px; padding:0}
+/* nav */
+.nav{position:sticky; top:0; z-index:40; border-block-end:1px solid var(--rule)} .nav__row{display:flex; align-items:center; gap:var(--s-4); min-height:64px} .nav__link{display:inline-flex; align-items:center; min-height:44px; color:var(--fg-2); text-decoration:none; font-weight:600; font-size:.9375rem; line-height:1.5}
+.nav__link:hover,.nav__link[aria-current]{color:var(--fg); box-shadow:inset 0 -2px var(--amber)}
+/* tabs */
+.tabs{display:flex; overflow-x:auto; border-block-end:1px solid var(--ctl); scrollbar-width:none}
+.tab{flex:none; min-height:48px; padding:8px 18px; background:none; border:0; border-block-end:3px solid transparent; color:var(--fg-2); font-weight:600; cursor:pointer} .tab[aria-selected=true]{color:var(--fg); border-block-end-color:var(--amber); font-weight:700} .tab:focus-visible{outline-offset:-3px}
+/* spec table */
+.spec{width:100%; border-collapse:collapse; border-block:2px solid var(--fg); text-align:start} .spec caption{caption-side:top; text-align:start; padding-block-end:12px; color:var(--fg-2)} .spec :is(th,td){padding:12px 10px; border-block-end:1px solid var(--rule); text-align:start; vertical-align:baseline}
+.spec thead th{font-size:.9375rem; color:var(--fg-2); font-weight:600; border-block-end-color:var(--ctl)} .spec tbody th{font-weight:600}
+.sample{display:inline-flex; align-items:center; gap:8px; padding:4px 10px; border:1px dashed var(--accent-text); color:var(--accent-text); font-size:.9375rem; font-weight:600}
+/* meter and range */
+.meter{height:12px; border:1px solid var(--ctl); background:var(--surface); overflow:hidden} .meter>i{display:block; height:100%; background:var(--amber); transform:scaleX(var(--v)); transform-origin:var(--start)} .meter--ok>i{background:var(--ok-text)}
+.span{position:relative; height:12px; border-block-end:1px solid var(--ctl)} .span>i{position:absolute; inset-block:0; inset-inline-start:calc(var(--a)*100%); width:calc((var(--b) - var(--a))*100%); min-width:3px; background:var(--amber)}
+/* tier */
+.tiers{display:grid; border-block-start:2px solid var(--fg)}
+.tier{display:flex; flex-direction:column; gap:var(--s-4); padding:var(--s-5); background:var(--surface); color:var(--fg); border:1px solid var(--rule); border-block-start:0} .tier--pick{border-color:var(--obsidian); clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+[dir=rtl] .tier--pick{clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.tier__price{font-size:clamp(1.75rem,2.6vw,2.25rem); font-weight:700; line-height:1.2} .tier__list{display:grid; gap:10px; margin:0; padding:0; list-style:none} .tier__list li{display:flex; gap:10px; align-items:flex-start} .tier__list .icon{margin-block-start:.3em; color:var(--ok-text)}
+@media(min-width:1024px){.tiers{grid-template-columns:1fr 1fr 1.25fr 1fr}.tier--pick{margin-block-start:-24px; padding-block-start:48px}}
+/* forms */
+.field{display:grid; gap:6px} .field>label{font-weight:600}
+.ctl{width:100%; min-height:48px; padding:10px 14px; font:inherit; font-size:1rem; line-height:1.5; color:var(--fg); background-color:var(--surface); border:1px solid var(--ctl); border-radius:var(--r-1)} .ctl::placeholder{color:var(--fg-3); opacity:1}
+.ctl[aria-invalid=true]{border:2px solid var(--err-text)} .field__err{color:var(--err-text); font-size:.9375rem; font-weight:600}
+select.ctl{appearance:none; padding-inline-end:44px; background-image:linear-gradient(45deg,transparent 50%,var(--fg) 50%),linear-gradient(-45deg,transparent 50%,var(--fg) 50%); background-size:7px 7px; background-repeat:no-repeat; background-position:var(--end) 21px center,var(--end) 14px center}
+[dir=rtl] select.ctl{background-position:left 14px center,left 21px center}
+.range{appearance:none; width:100%; height:44px; margin:0; background:transparent; cursor:pointer} .range::-webkit-slider-runnable-track{height:4px; background:var(--ctl)} .range::-moz-range-track{height:4px; background:var(--ctl)}
+.range::-webkit-slider-thumb{appearance:none; width:28px; height:28px; margin-top:-12px; background:var(--amber); border:3px solid var(--fg); border-radius:var(--r-1)} .range::-moz-range-thumb{width:22px; height:22px; background:var(--amber); border:3px solid var(--fg); border-radius:var(--r-1)}
+/* drawer (native dialog) and toast */
+.drawer{position:fixed; inset-block:0; inset-inline:auto 0; margin:0; padding:0; border:0; width:min(440px,100%); max-width:none; height:100dvh; max-height:none; background:var(--surface); color:var(--fg)} .drawer::backdrop{background:rgb(11 15 25/.6)}
+.drawer__in{display:grid; grid-template-rows:auto 1fr auto; height:100%} .drawer__in>*{padding:var(--s-4) var(--s-5)} .drawer__body{overflow-y:auto; overscroll-behavior:contain}
+.toast{position:fixed; z-index:60; inset-block-end:max(16px,env(safe-area-inset-bottom)); inset-inline:16px; margin-inline:auto; max-width:460px; padding:14px 16px; border-inline-start:4px solid var(--emerald)}
+/* motif: lithology patterns */
+.lith{background-color:var(--sunken); --p:var(--ctl)} .lith--sieve{background-image:radial-gradient(var(--p) 1.2px,transparent 1.4px); background-size:9px 9px} .lith--bed{background-image:repeating-linear-gradient(0deg,var(--p) 0 1px,transparent 1px 9px)}
+.lith--cleave{background-image:repeating-linear-gradient(60deg,var(--p) 0 1px,transparent 1px 9px)} .lith--facet{background-image:repeating-linear-gradient(60deg,var(--p) 0 1px,transparent 1px 14px),repeating-linear-gradient(-60deg,var(--p) 0 1px,transparent 1px 14px)}
+.lith--ore{--p:var(--obsidian); background-color:var(--amber); background-image:repeating-linear-gradient(-30deg,var(--p) 0 1px,transparent 1px 12px)}
+@media(prefers-reduced-motion:no-preference){
+  .meter>i{transition:transform var(--t3) var(--ease)}
+  .drawer[open]{animation:drawer var(--t2) var(--ease)} .toast{animation:rise var(--t2) var(--ease)}
+}
+@keyframes drawer{from{transform:translateX(calc(100%*var(--dir)))}} @keyframes rise{from{transform:translateY(16px);opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
+/* ---------- page layout, file 01 ---------- */
+.df :where(h1,h2,h3,p,ul,ol,dl,dd,dt,figure){margin:0;padding:0} .df :where(ul,ol){list-style:none} .df,.df *{box-sizing:border-box}
+.df :where(button,input){font-family:inherit} address{font-style:normal}
+html[lang=ar] .l[lang=en],html[lang=en] .l[lang=ar]{display:none}
+.num{font-weight:inherit}
+.log{display:grid; grid-template-columns:clamp(10px,4vw,56px) minmax(0,1fr); border-block-end:1px solid var(--rule)}
+.log__core{border-inline-end:1px solid var(--ctl)} .log__body{width:100%}
+.mt{margin-block-start:16px}.mt-s{margin-block-start:10px}.stack{display:grid;gap:14px;align-content:start}
+.tap{display:inline-flex;align-items:center;min-height:44px}.full{width:100%}
+.btn--sm{min-height:44px;padding:6px 14px}.btn--big{margin-block-start:20px}
+.row-between{display:flex;align-items:center;justify-content:space-between}
+.nav__links{display:none;gap:22px}.nav__tools{display:flex;gap:8px;margin-inline-start:auto}.brand{font-weight:800;color:var(--fg);font-family:var(--f-en)}
+.drawer .nav__link{display:flex;min-height:52px;font-size:1.0625rem;border-block-end:1px solid var(--rule)}
+@media(min-width:1024px){.nav__links{display:flex}.nav__menu{display:none}}
+.head{display:grid;gap:24px;margin-block-end:32px}
+@media(min-width:1024px){.head{grid-template-columns:5fr 7fr;gap:56px}}
+/* cover */
+.cover__pair{font-weight:700;font-size:1.125rem;color:var(--accent-text);margin-block-end:20px}
+.cover .t-display{max-width:20ch}.cover .t-lead{margin-block-start:20px}
+.cover__cta{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:32px}
+.facts{display:grid;margin-block-start:48px!important;border-block-start:2px solid var(--fg)}
+.facts>div{display:grid;gap:2px;padding:14px 0;border-block-end:1px solid var(--rule)}.facts dt{color:var(--fg-3);font-size:.9375rem}.facts dd{font-weight:600}
+@media(min-width:640px){.facts{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media(min-width:1024px){.facts{grid-template-columns:repeat(3,1fr)}}
+.index{margin-block-start:32px}.index ol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.index a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding-block:9px;color:var(--fg-2);text-decoration:none;font-weight:600}.index a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:.3em}.index .num{color:var(--accent-text);font-weight:500;font-size:.875rem}
+@media(min-width:1024px){.index ol{display:flex;justify-content:space-between}}
+/* filters and segments */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-block-end:24px}
+.chip{min-height:44px;padding:6px 16px;border:1px solid var(--ctl);border-radius:var(--r-1);background:transparent;color:var(--fg);font-weight:600;cursor:pointer}.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ctl);margin-block:16px}
+.seg button{min-height:52px;padding:6px 8px;border:0;background:transparent;color:var(--fg);font-weight:600;line-height:1.4;cursor:pointer;outline-offset:-4px!important}
+.seg button:nth-child(even){border-inline-start:1px solid var(--ctl)}.seg button:nth-child(n+3){border-block-start:1px solid var(--ctl)}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.seg button[aria-pressed=true]:focus-visible{outline-color:var(--bg)}
+.on-dark .seg button[aria-pressed=true]{background:var(--amber);color:var(--obsidian)}
+@media(min-width:768px){.seg{grid-template-columns:repeat(4,1fr)}.seg button:nth-child(n+2){border-inline-start:1px solid var(--ctl)}.seg button:nth-child(n+3){border-block-start:0}.seg--mobile{display:none}}
+/* benchmark table */
+.bench td:nth-child(2){color:var(--fg-2)}.bench th[scope=row]{width:22%}.bench td{width:39%}.bench .lbl{display:none}
+.from{display:block;color:var(--accent-text);font-size:.9375rem;font-weight:600;margin-block-start:4px}
+@media screen and (max-width:767px){
+  .bench,.bench caption,.bench tbody,.bench tr,.bench th,.bench td{display:block;width:auto!important}.bench thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .bench tr{padding-block:16px;border-block-end:1px solid var(--ctl)}.bench tbody :is(th,td){border:0;padding:4px 0}.bench .lbl{display:block;font-size:.9375rem;font-weight:600;color:var(--fg-3)}.bench tbody th{font-size:1.0625rem}
+}
+/* architecture */
+.arch{margin-block-start:40px;display:grid;grid-template-columns:minmax(0,1fr)}
+.arch__end{border:1px dashed var(--ctl);padding:10px 16px;color:var(--fg-2);text-align:center}
+.node{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;margin-block-start:24px;padding:14px 16px;text-align:start;background:var(--surface);color:var(--fg);border:1px solid var(--ctl);border-radius:var(--r-1);cursor:pointer}
+.node::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:25px;background:var(--ctl)}
+.node b{font-size:1.0625rem;line-height:1.5}.node:hover{border-color:var(--fg)}
+.node[aria-expanded=true]{border-color:var(--amber);box-shadow:inset 0 3px var(--amber)}
+.node .t-tag{color:var(--accent-text)}
+.detail{padding:20px 16px;border:1px solid var(--amber);border-block-start:0}.detail dl{display:grid;gap:12px}.detail dt{font-weight:700}.detail dd{color:var(--fg-2)}
+.detail h3{display:none}
+@media screen and (min-width:1024px){
+  .arch.is-live{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:36px;grid-template-areas:"buyer buyer buyer buyer" "next next next next" "rfq cms portal ai" "odoo odoo detail detail"}
+  .is-live .node--next{grid-area:next}.is-live .node--rfq{grid-area:rfq}.is-live .node--cms{grid-area:cms}.is-live .node--portal{grid-area:portal}.is-live .node--ai{grid-area:ai}.is-live .node--odoo{grid-area:odoo}
+  .is-live .arch__end{grid-area:buyer;justify-self:center}.is-live .arch__cell{display:contents}
+  .is-live .node{margin:0}.is-live .node::before{height:37px}
+  .is-live .detail{grid-area:detail;border-block-start:1px solid var(--amber);padding:20px 24px;min-height:300px}.is-live .detail h3{display:block;margin-block-end:12px}
+  .is-live .node--odoo{align-self:start}
+  .is-live .node--odoo::before{left:calc((100% - 28px)/4)}.is-live .node--odoo::after{content:"";position:absolute;bottom:100%;right:calc((100% - 28px)/4);width:1px;height:37px;background:var(--ctl)}
+  .is-live :is(.node--portal,.node--ai)::after{content:"";position:absolute;top:50%;inset-inline-end:100%;height:1px;width:29px;background:var(--ctl)}
+  .is-live .node--next{text-align:center;align-items:center}
+}
+@media screen{.off{display:none!important}}
+/* track record */
+.split{display:grid;gap:32px}@media(min-width:1024px){.split{grid-template-columns:4fr 8fr;gap:72px}}
+.record{border-block-start:2px solid var(--fg)}.record li{display:grid;gap:4px;padding-block:20px;border-block-end:1px solid var(--rule)}
+.record__n{font-size:clamp(2rem,5vw,3.25rem);line-height:1.2;font-weight:700;text-align:start}.record__n--word{font-family:inherit}
+html[dir=rtl] .record__n.num{text-align:right}
+@media(min-width:640px){.record li{grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:24px;align-items:center}}
+/* tiers */
+.tiers{margin-block-start:56px}.tier__for{color:var(--fg-2)}.tier__meta{border-block-start:1px solid var(--rule);padding-block-start:12px}
+.tier .btn{margin-block-start:auto;width:100%}.btn[aria-pressed=true]{border:2px solid var(--fg)}
+.btn .on,.btn[aria-pressed=true] .offt{display:none}.btn[aria-pressed=true] .on{display:inline-flex;gap:8px;align-items:center}
+@media(min-width:640px) and (max-width:1023px){.tiers{grid-template-columns:1fr 1fr}}
+.chosen{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:12px 0;font-weight:600}
+.part{margin-block-start:var(--s-8)}.two{display:grid;gap:40px}@media(min-width:768px){.two{grid-template-columns:1fr 1fr}}
+.lines{border-block-start:2px solid var(--fg);margin-block-start:14px!important}.lines li{padding-block:12px;border-block-end:1px solid var(--rule)}
+.picker{display:grid;gap:24px;margin-block-start:16px}@media(min-width:1024px){.picker{grid-template-columns:7fr 5fr;gap:40px}}
+.picker__list{display:grid;border-block-start:1px solid var(--ctl)}@media(min-width:640px){.picker__list{grid-template-columns:1fr 1fr;column-gap:24px}}
+.check{display:flex;gap:12px;align-items:center;min-height:52px;padding-block:8px;border-block-end:1px solid var(--rule);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--obsidian);margin:0}
+.picker__out{align-self:start;padding:24px;background:var(--sunken);border-inline-start:4px solid var(--amber-ink);display:grid;gap:10px;align-content:start}
+.matrix th[scope=row]{width:36%}.matrix tbody :is(th,td){vertical-align:middle}.matrix .y{display:inline-flex;gap:6px;align-items:center;color:var(--ok-text);font-weight:600}.matrix .nn{display:inline-flex;gap:6px;align-items:center;color:var(--fg-3)}
+.matrix .pick{background:var(--amber-wash)}.matrix thead th small{display:block;font-size:.875rem;color:var(--accent-text)}
+@media screen and (max-width:767px){.matrix :is(td,th)[data-t]{display:none}.matrix[data-col=launch] [data-t=launch],.matrix[data-col=technical] [data-t=technical],.matrix[data-col=export] [data-t=export],.matrix[data-col=ai] [data-t=ai],.matrix:not([data-col]) [data-t=export]{display:table-cell}.matrix th[scope=row]{width:60%}}
+.plan__grid{display:grid;gap:32px;margin-block-start:20px}@media(min-width:1024px){.plan__grid{grid-template-columns:7fr 5fr;gap:56px}}
+.phase{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding-block:12px;border-block-end:1px solid var(--rule)}.phase .span{grid-column:1/-1}
+/* questions */
+.qs{margin-block-start:32px!important;border-block-start:2px solid var(--fg)}.qs li{display:grid;gap:14px;padding-block:24px;border-block-end:1px solid var(--rule)}
+.qs .check{border:0;min-height:44px;padding:0}.qs .ans{border-inline-start:3px solid var(--ctl);padding-inline-start:16px}
+@media(min-width:1024px){.qs li{grid-template-columns:5fr 7fr;gap:48px}}
+/* roi */
+.roi{display:grid;gap:40px;margin-block-start:32px}@media(min-width:1024px){.roi{grid-template-columns:1fr 1fr;gap:72px}}
+.roi__in{display:grid;gap:18px;align-content:start}.roi .ctl{text-align:var(--start)}
+.result{border-block-start:2px solid var(--fg)}.result>div{padding-block:16px;border-block-end:1px solid var(--rule)}.result dt{color:var(--fg-2)}.result dd{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;line-height:1.3;text-align:var(--start)}
+/* contact */
+.contact{display:grid;gap:48px;margin-block-start:32px}@media(min-width:1024px){.contact{grid-template-columns:7fr 5fr;gap:72px}}
+.steps{counter-reset:s;display:grid;gap:14px;margin-block-end:28px!important}.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:8px}.steps li::before{content:counter(s);font-family:var(--f-num);font-weight:700;color:var(--accent-text)}
+.msg{border:1px solid var(--rule);background:var(--surface);padding:16px 18px;margin-block-start:16px}
+.card{border-block-start:2px solid var(--fg);align-self:start}.card__top{padding-block:18px;border-block-end:1px solid var(--rule)}
+.card a{display:flex;align-items:center;gap:12px;min-height:52px;padding-block:8px;border-block-end:1px solid var(--rule);color:var(--fg);text-decoration:none;font-weight:600}.card a:hover{color:var(--accent-text)}.card a bdi{overflow-wrap:anywhere;font-size:.9375rem;min-width:0}
+.card .num{white-space:normal}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:24px}
+@media(max-width:479px){.cover__cta .btn,.btn--big{width:100%}}
+.nav,.df>footer{padding-inline-start:clamp(10px,4vw,56px)}.df>footer>.lith{margin-inline-start:calc(-1*clamp(10px,4vw,56px))}
+.bench-n{margin-block-end:10px}
+.matrix{margin-block-start:14px}
+@media print{
+  @page{size:A4; margin:14mm 12mm 16mm; @bottom-center{content:counter(page);  font:9pt monospace}}
+  .on-dark:not(.keep-dark){--bg:#fff; --surface:#fff; --sunken:#EEF2F6; --fg:#0B0F19; --fg-2:#334155; --fg-3:#526077; --accent-text:#92400E; --ok-text:#065F46; --rule:#D5DCE5}
+  .df{font-size:10.5pt; background:#fff} .t-display:is(*,:lang(ar)){font-size:30pt} .t-h2:is(*,:lang(ar)){font-size:18pt} .t-h3{font-size:12.5pt}
+  .nav,.toast,dialog,.no-print{display:none!important}
+  [role=tabpanel],.print-open{display:block!important}
+  .section{padding-block:8mm} .wrap{max-width:none; padding-inline:6mm}
+  .log{grid-template-columns:6mm minmax(0,1fr)}
+  .lith,.meter>i,.span>i,.btn--primary,.btn--wa,.keep-dark{print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  .tiers{grid-template-columns:1fr 1fr} .tiers .tier--pick{clip-path:none; margin:0; padding-block-start:var(--s-5); border:2px solid #0B0F19}
+  h2,h3,caption{break-after:avoid} .tier,tr,.spec:not(.spec--long),figure,.keep{break-inside:avoid} thead{display:table-header-group}
+  a.print-url::after{content:" (" attr(href) ")"; direction:ltr; unicode-bidi:isolate; font-size:8.5pt}
+  /* file 01 additions */
+  .cover{break-after:page; border:0} .cover .section{padding-block:14mm} .index{display:block}
+  #tiers{break-before:page} .part{margin-block-start:9mm} .tiers{margin-block-start:6mm} .tier{padding:12px 14px; gap:8px}
+  .arch{grid-template-columns:1fr} .arch__cell{break-inside:avoid} .node{margin-block-start:10px; border-color:#768499} .node::before{height:11px} .detail{border-color:#768499; padding:10px 16px}
+  .detail dl{gap:6px} .plan{break-inside:avoid; margin-block-end:8mm} .plan__grid{grid-template-columns:7fr 5fr; gap:8mm; margin-block-start:8px} .head,.split,.contact,.two{grid-template-columns:1fr 1fr; gap:8mm} .roi{grid-template-columns:1fr 1fr}
+  .qs li{break-inside:avoid; padding-block:10px} .record li,.steps li,.lines li,.check{break-inside:avoid} .facts{grid-template-columns:1fr 1fr}
+  .spec :is(th,td){padding:7px 6px} .matrix .pick{print-color-adjust:exact; -webkit-print-color-adjust:exact} .btn--wa{color:#0B0F19}
+  .plan__name{display:block!important}
+}
+@media print{.df>footer{padding:0}.df>footer>.lith{display:none}}
+@media print{
+  .record li{grid-template-columns:42mm minmax(0,1fr); gap:6mm; padding-block:10px} .split{grid-template-columns:1fr}
+  .arch{margin-block-start:5mm} .arch__cell{display:grid; grid-template-columns:52mm minmax(0,1fr); margin-block-start:8px; border:1px solid #768499} .node{margin:0; border:0; box-shadow:none!important; padding:8px 12px} .node::before{display:none}
+  .detail{border:0; border-inline-start:1px solid #D5DCE5; padding:8px 12px} .detail dl{gap:3px} .detail dl>div:last-child{display:none}
+  .detail dl>div:first-child dt{display:none} .detail :is(dt,dd){font-size:9.5pt; line-height:1.6} .detail dl>div{display:block}
+  .tier__list{gap:4px} .spec{font-size:9.5pt; line-height:1.5} .matrix :is(th,td){padding:5px 6px!important} .icon{width:14px; height:14px}
+  .phase{padding-block:6px} .phase .span,.lines li{print-color-adjust:exact} .lines li{padding-block:6px} .ctl{min-height:34px} .roi .range{display:none} .result>div{padding-block:8px}
+  #questions,#contact{break-before:page} .card a{min-height:0; padding-block:6px}
+}
+.print-only{display:none}
+@media print{
+  .print-only{display:block} #why-two-weeks{break-inside:avoid}
+  .section{padding-block:5mm} .cover .section{padding-block:14mm}
+  .head{grid-template-columns:1fr; gap:6px; margin-block-end:10px} .head p,.t-lead:is(*,:lang(ar)){font-size:10.5pt; line-height:1.6} .cover .t-lead:is(*,:lang(ar)){font-size:13pt}
+  .bench :is(th,td){padding:4px 6px!important}
+  #blueprint{break-before:page} #record .split,#roi{break-inside:avoid}
+  .qs{margin-block-start:10px!important} .qs li{grid-template-columns:5fr 7fr; gap:8mm; padding-block:8px} .qs .check{min-height:0} .qs p{line-height:1.6}
+}
+@media print{.bench{font-size:9pt; line-height:1.4} .bench :is(th,td){padding:3px 6px!important} .bench .from{margin:0; font-size:9pt} .arch__cell{margin-block-start:6px} .detail :is(dt,dd){font-size:9pt; line-height:1.45} .node{padding:6px 12px; gap:2px} .node .t-small{line-height:1.45}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@1.97.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="df">
+<a class="skip" href="#main"><span class="l" lang="ar">انتقل إلى المحتوى</span><span class="l" lang="en">Skip to content</span></a>
+
+<header class="nav on-dark" id="top"><div class="wrap nav__row">
+  <a href="#top" class="nav__link brand"><bdi>Dev Fact Software</bdi></a>
+  <nav class="nav__links" data-aria-ar="أقسام العرض" data-aria-en="Proposal sections"></nav>
+  <div class="nav__tools">
+    <button type="button" class="btn btn--sm" id="lang-btn" onclick="DF.toggleLang()" lang="en">English</button>
+    <button type="button" class="btn btn--icon nav__menu" data-aria-ar="القائمة" data-aria-en="Menu" onclick="document.getElementById('menu').showModal()"><i data-lucide="menu" class="icon"></i></button>
+  </div>
+</div></header>
+
+<dialog id="menu" class="drawer on-dark" aria-labelledby="menu-h" onclick="if(event.target===this||event.target.closest('a'))this.close()"><div class="drawer__in">
+  <div class="row-between"><h2 class="t-h3" id="menu-h"><span class="l" lang="ar">أقسام العرض</span><span class="l" lang="en">Sections</span></h2><button type="button" class="btn btn--icon" data-aria-ar="إغلاق" data-aria-en="Close" onclick="document.getElementById('menu').close()"><i data-lucide="x" class="icon"></i></button></div>
+  <nav class="drawer__body" data-aria-ar="أقسام العرض، القائمة" data-aria-en="Proposal sections, menu"></nav>
+  <div><a class="btn btn--wa full" data-wa target="_blank" rel="noopener"><i data-lucide="message-circle" class="icon"></i><span class="l" lang="ar">راسلنا على واتساب</span><span class="l" lang="en">Message us on WhatsApp</span></a></div>
+</div></dialog>
+
+<main id="main">
+
+<!-- ============ COVER ============ -->
+<section class="log on-dark keep-dark cover" aria-labelledby="cover-h">
+  <div class="log__core lith lith--facet" aria-hidden="true"></div>
+  <div class="log__body wrap section">
+    <p class="cover__pair"><bdi>Dev Fact Software</bdi> <span aria-hidden="true">×</span> <span data-c="client.company"></span></p>
+    <h1 class="t-display" id="cover-h"><span class="l" lang="ar">موقع يعرض خاماتك بأرقامها، ويستقبل طلب السعر مكتملًا</span><span class="l" lang="en">A website that shows your minerals by the numbers and takes complete quote requests</span></h1>
+    <p class="t-lead"><span class="l" lang="ar">يفتح المشتري الصفحة بلغته، ويرى الدرجة والمواصفات، ثم يرسل لك طلبًا فيه الخام والكمية والميناء. تبدأ بالباقة التي تناسبك الآن، وتضيف إليها لاحقًا.</span><span class="l" lang="en">A buyer opens the page in their own language, sees the grade and its specifications, then sends you a request with the mineral, quantity and port. Start with the package that suits you now and add to it later.</span></p>
+    <div class="cover__cta no-print">
+      <a class="btn btn--primary" href="#tiers"><span class="l" lang="ar">قارن الباقات والأسعار</span><span class="l" lang="en">Compare packages and prices</span></a>
+      <a class="btn" href="./02-ISLAM-ZAKI-PROTOTYPE.html"><span class="l" lang="ar">افتح النموذج التجريبي</span><span class="l" lang="en">Open the prototype</span> <i data-lucide="arrow-right" class="icon flip"></i></a>
+      <button type="button" class="btn" onclick="window.print()"><i data-lucide="printer" class="icon"></i><span class="l" lang="ar">اطبع أو احفظ PDF</span><span class="l" lang="en">Print or save as PDF</span></button>
+    </div>
+    <p class="t-small mt-s" id="proto-note"><span class="l" lang="ar">النموذج التجريبي يعرض إمكانات باقة التصدير الذكي (<bdi dir="ltr" class="num">55,000</bdi> جنيه)، عدا لوحة متابعة الطلبات.</span><span class="l" lang="en">The prototype shows the Smart Export package (EGP <bdi dir="ltr" class="num">55,000</bdi>), except the lead dashboard.</span></p>
+    <dl class="facts" id="cover-facts"></dl>
+    <nav class="index" data-aria-ar="انتقال سريع" data-aria-en="Quick jump"><ol id="index-list"></ol></nav>
+  </div>
+</section>
+
+<!-- ============ 01 BENCHMARK ============ -->
+<section class="log" id="benchmark" aria-labelledby="benchmark-h">
+  <div class="log__core lith lith--sieve" aria-hidden="true"></div>
+  <div class="log__body wrap section">
+    <div class="head">
+      <div><span class="num t-tag" aria-hidden="true">01</span>
+      <h2 class="t-h2" id="benchmark-h"><span class="l" lang="ar">موقعك المرجعي وما نقترحه بعده</span><span class="l" lang="en">Your reference site, and what we propose beyond it</span></h2></div>
+      <div class="stack">
+        <p><span class="l" lang="ar">أرسلت لنا <bdi>alphabridg.com</bdi> مرجعًا، وهو اختيار مفهوم: الموقع يعمل بالعربية والإنجليزية، وينشر مواصفات تفصيلية لكربونات الكالسيوم. راجعناه لنعرف ما نحافظ عليه وما نضيفه.</span><span class="l" lang="en">You gave us <bdi>alphabridg.com</bdi> as a reference, and we can see why: it works in Arabic and English and publishes detailed specifications for calcium carbonate. We reviewed it to learn what to keep and what to add.</span></p>
+        <p class="t-small"><span class="l" lang="ar">الملاحظات من اختبار واحد من جهازنا يوم <bdi dir="ltr" class="num">30</bdi> ديسمبر <bdi dir="ltr" class="num">2026</bdi>، وقد تتغير النتائج من جهاز إلى آخر ومن يوم إلى آخر. عمود «المستهدف» أهداف قبول نلتزم باختبارها قبل التسليم، وليس نتائج محققة.</span><span class="l" lang="en">Observations come from one test from our machine on <bdi dir="ltr" class="num">30</bdi> December <bdi dir="ltr" class="num">2026</bdi>; results can vary by device and by day. The "Target" column lists acceptance targets to be tested before handover. They are not achieved results.</span></p>
+      </div>
+    </div>
+    <div x-data="{f:'all'}">
+      <div class="filters no-print" role="group" data-aria-ar="تصفية المقارنة" data-aria-en="Filter the comparison" id="bench-filters"></div>
+      <p class="t-small bench-n no-print" id="bench-count" role="status"></p>
+      <table class="spec spec--long bench" role="table" data-aria-ar="مقارنة الموقع المرجعي بالمستهدف" data-aria-en="Reference site compared with target">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="l" lang="ar">البند</span><span class="l" lang="en">Item</span></th><th scope="col" role="columnheader"><span class="l" lang="ar">الموقع المرجعي، <bdi dir="ltr" class="num">30</bdi> ديسمبر <bdi dir="ltr" class="num">2026</bdi></span><span class="l" lang="en">Reference site, <bdi dir="ltr" class="num">30</bdi> December <bdi dir="ltr" class="num">2026</bdi></span></th><th scope="col" role="columnheader"><span class="l" lang="ar">المستهدف في منصتك</span><span class="l" lang="en">Target for your platform</span></th></tr></thead>
+        <tbody id="bench-body" role="rowgroup"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 BLUEPRINT ============ -->
+<section class="log on-dark" id="blueprint" aria-labelledby="blueprint-h">
+  <div class="log__core lith lith--bed" aria-hidden="true"></div>
+  <div class="log__body wrap section">
+    <span class="num t-tag" aria-hidden="true">02</span>
+    <h2 class="t-h2" id="blueprint-h"><span class="l" lang="ar">كيف تُبنى المنصة</span><span class="l" lang="en">How the platform is built</span></h2>
+    <p class="t-lead mt"><span class="l" lang="ar">ستة أجزاء، لكل جزء وظيفة واحدة. اختر أي جزء لترى ماذا يفعل، وماذا نحتاج منك، ومن أي باقة يبدأ.</span><span class="l" lang="en">Six parts, each with one job. Select any part to see what it does, what we need from you, and which package it starts in.</span></p>
+    <div class="arch" id="arch" x-data="{n:'next'}" :class="'is-live'"></div>
+  </div>
+</section>
+
+<!-- ============ 03 TRACK RECORD ============ -->
+<section class="log" id="record" aria-labelledby="record-h">
+  <div class="log__core lith lith--cleave" aria-hidden="true"></div>
+  <div class="log__body wrap section split">
+    <div class="split__head">
+      <span class="num t-tag" aria-hidden="true">03</span>
+      <h2 class="t-h2" id="record-h"><span class="l" lang="ar">ما أنجزناه قبل هذا العرض</span><span class="l" lang="en">What we did before this proposal</span></h2>
+      <p class="mt"><span class="l" lang="ar">أكثر من <bdi dir="ltr" class="num">45</bdi> شركة في <bdi dir="ltr" class="num">10</bdi> قطاعات منذ <bdi dir="ltr" class="num">2020</bdi>.</span><span class="l" lang="en"><bdi dir="ltr" class="num">45+</bdi> companies across <bdi dir="ltr" class="num">10</bdi> sectors since <bdi dir="ltr" class="num">2020</bdi>.</span></p>
+      <p class="t-small mt-s"><span class="l" lang="ar">كل رقم هنا منشور على موقعنا، ويمكنك مراجعته قبل أن نتحدث.</span><span class="l" lang="en">Every figure here is published on our website, so you can check it before we talk.</span></p>
+      <p class="mt-s"><a class="link tap" data-c-href="contact.site" target="_blank" rel="noopener"><span class="l" lang="ar">المصدر:</span><span class="l" lang="en">Source:</span>&nbsp;<bdi dir="ltr">dev-fact.com</bdi></a></p>
+    </div>
+    <ul class="record">
+      <li><p class="record__n num" dir="ltr">544,711</p><p><span class="l" lang="ar">قيدًا محاسبيًا نُقلت من نظام <bdi>Access</bdi> عمره <bdi dir="ltr" class="num">17</bdi> عامًا، وتوازنت الدفاتر من اليوم الأول.</span><span class="l" lang="en">accounting lines moved out of a seventeen-year-old Access system. The books balanced on the first day.</span></p></li>
+      <li><p class="record__n num" dir="ltr">100%</p><p><span class="l" lang="ar">من <bdi dir="ltr" class="num">90,664</bdi> معاملة في دفترَي <bdi>QuickBooks</bdi> تطابقت بعد النقل.</span><span class="l" lang="en">of <bdi dir="ltr" class="num">90,664</bdi> transactions from two QuickBooks ledgers matched.</span></p></li>
+      <li><p class="record__n num" dir="ltr">0</p><p><span class="l" lang="ar">مبيعات ضائعة عند انقطاع الشبكة في <bdi>Mongez POS</bdi>، نظام نقاط البيع الذي طورناه.</span><span class="l" lang="en">sales lost when the network drops, in Mongez POS, our point-of-sale product.</span></p></li>
+      <li><p class="record__n record__n--word"><span class="l" lang="ar">هادي</span><span class="l" lang="en">Hadi</span></p><p><span class="l" lang="ar">مساعد داخل <bdi>Naqlera</bdi>، منصتنا للأساطيل. يجيب عن أسئلة الإدارة من أرقام الشركة نفسها، للقراءة فقط.</span><span class="l" lang="en">The assistant inside Naqlera, our fleet platform. It answers management's questions from the company's own figures, read-only.</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04 TIERS ============ -->
+<section class="log" id="tiers" aria-labelledby="tiers-h">
+  <div class="log__core lith lith--ore" aria-hidden="true"></div>
+  <div class="log__body wrap section" x-data>
+    <span class="num t-tag" aria-hidden="true">04</span>
+    <h2 class="t-h2" id="tiers-h"><span class="l" lang="ar">أربع باقات بأسعار واضحة</span><span class="l" lang="en">Four packages, clear prices</span></h2>
+    <p class="t-lead mt"><span class="l" lang="ar">كل باقة تشمل كل ما في الباقة التي قبلها. نرشح لك باقة <bdi dir="ltr" class="num">55,000</bdi> لأنها أول باقة يصل فيها طلب المشتري كاملًا: الخام والدرجة والكمية والميناء.</span><span class="l" lang="en">Each package includes everything in the one before it. We recommend the <bdi dir="ltr" class="num">55,000</bdi> package because it is the first one where a buyer's request arrives complete: mineral, grade, quantity and port.</span></p>
+    <p class="mt-s" id="vat-note"><strong><span class="l" lang="ar">الأسعار غير شاملة ضريبة القيمة المضافة. تُضاف ضريبة القيمة المضافة <bdi dir="ltr" class="num">14%</bdi> في حال طلب فاتورة ضريبية.</span><span class="l" lang="en">Prices exclude VAT. <bdi dir="ltr" class="num">14%</bdi> VAT is added if a tax invoice is requested.</span></strong></p>
+    <div class="tiers" id="tier-cards"></div>
+    <p class="chosen no-print" role="status"><span id="chosen-text"></span> <a class="link tap" href="#contact"><span class="l" lang="ar">أرسل اختيارك</span><span class="l" lang="en">Send your choice</span></a></p>
+
+    <div class="part no-print" x-data="picker">
+      <h3 class="t-h3" id="pick-h"><span class="l" lang="ar">لست متأكدًا؟ حدد ما تحتاجه</span><span class="l" lang="en">Not sure? Tick what you need</span></h3>
+      <p class="t-small"><span class="l" lang="ar">نعرض لك أقل باقة تغطي كل ما حددته.</span><span class="l" lang="en">We show the lowest package that covers everything you tick.</span></p>
+      <div class="picker">
+        <div class="picker__list" role="group" aria-labelledby="pick-h" id="picker-list"></div>
+        <div class="picker__out" aria-live="polite" id="picker-out"></div>
+      </div>
+    </div>
+
+    <div class="part" x-data="{col:$store.ui.tier}" x-effect="col=$store.ui.tier">
+      <h3 class="t-h3"><span class="l" lang="ar">ماذا تشمل كل باقة</span><span class="l" lang="en">What each package includes</span></h3>
+      <div class="seg seg--mobile no-print" role="group" data-aria-ar="اختر باقة لعرض محتواها" data-aria-en="Choose a package to view" data-seg="col"></div>
+      <table class="spec spec--long matrix" :data-col="col" id="matrix"></table>
+    </div>
+
+    <div class="part" x-data="{view:$store.ui.tier}" x-effect="view=$store.ui.tier">
+      <h3 class="t-h3"><span class="l" lang="ar">مراحل التنفيذ والدفع</span><span class="l" lang="en">Timeline and payments</span></h3>
+      <div class="seg no-print" role="group" data-aria-ar="اختر باقة لعرض مراحلها" data-aria-en="Choose a package to view its phases" data-seg="view"></div>
+      <div id="plans"></div>
+    </div>
+
+    <div class="part" id="why-two-weeks">
+      <h3 class="t-h3"><span class="l" lang="ar">لماذا أسبوعان وليس يومين؟</span><span class="l" lang="en">Why two weeks and not two days?</span></h3>
+      <p class="mt-s"><span class="l" lang="ar">يومان يكفيان لتركيب قالب جاهز. أما الأسبوعان في باقة الانطلاق فيذهبان إلى ما يبقى معك بعد الإطلاق:</span><span class="l" lang="en">Two days is enough to install a ready-made template. The two weeks in the Launch package go into what stays with you after launch:</span></p>
+      <ul class="lines"><li><span><span class="l" lang="ar"><strong>بنية مخصصة على <bdi>Next.js 16</bdi>:</strong> نبني الصفحات وبيانات المنتجات لنشاطك، ولا نبدّل الاسم والصور في قالب جاهز.</span><span class="l" lang="en"><strong>Custom Next.js 16 architecture:</strong> pages and product data are built around your business, not a ready-made template with the name and photos swapped.</span></span></li><li><span><span class="l" lang="ar"><strong>أداء <bdi dir="ltr" class="num">99+</bdi> على <bdi>Lighthouse</bdi>:</strong> هدف قبول للصفحة الرئيسية على الكمبيوتر، نقيسه أمامك قبل التسليم.</span><span class="l" lang="en"><strong>99+ Lighthouse performance:</strong> an acceptance target for the homepage on desktop, measured with you before handover.</span></span></li><li><span><span class="l" lang="ar"><strong>تأمين الموقع:</strong> ترويسات الحماية، وحماية النماذج ولوحة التحكم، وصلاحيات المستخدمين، ونفحصها كلها قبل الإطلاق.</span><span class="l" lang="en"><strong>Security hardening:</strong> security headers, protected forms and admin panel, and user permissions, all checked before launch.</span></span></li><li><span><span class="l" lang="ar"><strong>صفر ديون تقنية عند التسليم:</strong> لا إضافات منتهية الدعم، ولا حلول مؤقتة، ولا أخطاء معروفة مؤجلة. تكبر المنصة إلى الباقة التالية دون إعادة بناء.</span><span class="l" lang="en"><strong>Zero technical debt at handover:</strong> no unsupported add-ons, no temporary workarounds and no known bugs left for later. The platform grows into the next package without a rebuild.</span></span></li></ul>
+    </div>
+
+    <div class="part two">
+      <div><h3 class="t-h3"><span class="l" lang="ar">ما لا يشمله السعر</span><span class="l" lang="en">What the price does not include</span></h3><ul class="lines" id="excluded"></ul></div>
+      <div><h3 class="t-h3"><span class="l" lang="ar">ما نحتاجه منك</span><span class="l" lang="en">What we need from you</span></h3><ul class="lines" id="supplies"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 QUESTIONS ============ -->
+<section class="log" id="questions" aria-labelledby="questions-h">
+  <div class="log__core lith lith--facet" aria-hidden="true"></div>
+  <div class="log__body wrap section" x-data="{done:[]}" x-effect="DF.qCount(done.length)">
+    <span class="num t-tag" aria-hidden="true">05</span>
+    <h2 class="t-h2" id="questions-h"><span class="l" lang="ar">سبعة أسئلة قبل أن توقّع أي عرض منخفض السعر</span><span class="l" lang="en">Seven questions to ask any low-cost offer</span></h2>
+    <p class="t-lead mt"><span class="l" lang="ar">السعر المنخفض قد يكون مناسبًا إذا كنت تعرف ما يشمله. اطلب إجابة مكتوبة عن كل سؤال، منا ومن غيرنا.</span><span class="l" lang="en">A low price can be the right choice when you know what it covers. Ask for a written answer to each question, from us and from anyone else.</span></p>
+    <p class="t-small mt-s no-print" role="status"><span id="q-count"></span></p>
+    <ol class="qs" id="qs"></ol>
+  </div>
+</section>
+
+<!-- ============ 06 ROI ============ -->
+<section class="log" id="roi" aria-labelledby="roi-h">
+  <div class="log__core lith lith--sieve" aria-hidden="true"></div>
+  <div class="log__body wrap section" x-data="roi">
+    <span class="num t-tag" aria-hidden="true">06</span>
+    <h2 class="t-h2" id="roi-h"><span class="l" lang="ar">متى يسترد المشروع تكلفته؟ احسبها بأرقامك</span><span class="l" lang="en">When does the project pay for itself? Use your own numbers</span></h2>
+    <p class="t-lead mt"><span class="l" lang="ar">لا نعرف أرقام مبيعاتك، لذلك تركنا الخانات فارغة. الناتج تقدير حسابي من مدخلاتك، وليس وعدًا منا بزيادة المبيعات.</span><span class="l" lang="en">We do not know your sales figures, so the fields are blank. The result is arithmetic on your inputs. It is an estimate, not a promise of higher sales.</span></p>
+    <p class="t-small print-only"><span class="l" lang="ar">احسبها في النسخة التفاعلية من العرض، أو اكتب أرقامك هنا.</span><span class="l" lang="en">Use the interactive version of this proposal, or write your figures here.</span></p>
+    <div class="roi">
+      <div class="roi__in">
+        <div class="field"><label for="r-enq"><span class="l" lang="ar">عدد الاستفسارات في الشهر</span><span class="l" lang="en">Enquiries per month</span></label><input id="r-enq" class="ctl" type="text" inputmode="decimal" dir="ltr" x-model="enq" :aria-invalid="bad('enq')" aria-describedby="r-err"></div>
+        <div class="field"><label for="r-conv"><span class="l" lang="ar">نسبة ما يتحول منها إلى طلبيات (%)</span><span class="l" lang="en">Share that become orders (%)</span></label><input id="r-conv" class="ctl" type="text" inputmode="decimal" dir="ltr" x-model="conv" :aria-invalid="bad('conv')" aria-describedby="r-err"></div>
+        <div class="field"><label for="r-mar"><span class="l" lang="ar">متوسط ربح الطلبية (جنيه)</span><span class="l" lang="en">Average margin per order (EGP)</span></label><input id="r-mar" class="ctl" type="text" inputmode="decimal" dir="ltr" x-model="mar" :aria-invalid="bad('mar')" aria-describedby="r-err"></div>
+        <div class="field"><label for="r-imp"><span class="l" lang="ar">الزيادة التي تتوقعها في عدد الطلبيات:</span><span class="l" lang="en">Increase you expect in the number of orders:</span> <bdi dir="ltr" class="num"><span x-text="imp">0</span>%</bdi></label><input id="r-imp" class="range" type="range" min="0" max="100" step="1" value="0" x-model.number="imp"></div>
+        <p id="r-err" class="field__err" role="alert"><span x-text="err()"></span></p>
+      </div>
+      <div class="roi__out" aria-live="polite">
+        <dl class="result">
+          <div><dt><span class="l" lang="ar">طلبيات إضافية في الشهر</span><span class="l" lang="en">Extra orders per month</span></dt><dd class="num" dir="ltr" x-text="out().orders">–</dd></div>
+          <div><dt><span class="l" lang="ar">ربح إضافي في الشهر، بالجنيه</span><span class="l" lang="en">Extra margin per month, EGP</span></dt><dd class="num" dir="ltr" x-text="out().margin">–</dd></div>
+          <div><dt><span class="l" lang="ar">عدد أشهر استرداد تكلفة</span><span class="l" lang="en">Months to recover</span> <span data-chosen-name></span></dt><dd class="num" dir="ltr" x-text="out().months">–</dd></div>
+        </dl>
+        <p class="t-small mt-s"><span x-text="hint()"></span></p>
+        <p class="t-small mt-s"><span class="l" lang="ar">طريقة الحساب: الاستفسارات × نسبة التحول × الزيادة المتوقعة = الطلبيات الإضافية. نضربها في متوسط الربح، ثم نقسم سعر الباقة على الناتج. لا يشمل ذلك ضريبة القيمة المضافة ولا تجديد الاستضافة والنطاق ولا الرسوم الأخرى.</span><span class="l" lang="en">How it works: enquiries × conversion × expected increase = extra orders. We multiply by the average margin, then divide the package price by the result. VAT, hosting and domain renewals, and other fees are not included.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 CONTACT ============ -->
+<section class="log on-dark" id="contact" aria-labelledby="contact-h">
+  <div class="log__core lith lith--bed" aria-hidden="true"></div>
+  <div class="log__body wrap section" x-data>
+    <span class="num t-tag" aria-hidden="true">07</span>
+    <h2 class="t-h2" id="contact-h"><span class="l" lang="ar">للموافقة، أرسل رسالة واحدة</span><span class="l" lang="en">To say yes, send one message</span></h2>
+    <div class="contact">
+      <div>
+        <ol class="steps" id="steps"></ol>
+        <div class="no-print">
+          <p class="t-small" id="c-tier"><span class="l" lang="ar">الباقة التي ستُذكر في الرسالة</span><span class="l" lang="en">Package named in the message</span></p>
+          <div class="seg mt-s" role="group" aria-labelledby="c-tier" data-seg="store"></div>
+          <div class="msg"><p class="t-small"><span class="l" lang="ar">نص الرسالة</span><span class="l" lang="en">Message text</span></p><p lang="ar" dir="rtl" id="wa-text"></p></div>
+        </div>
+        <a class="btn btn--wa btn--big" data-wa target="_blank" rel="noopener"><i data-lucide="message-circle" class="icon"></i><span class="l" lang="ar">أرسل على واتساب</span><span class="l" lang="en">Send on WhatsApp</span></a>
+      </div>
+      <address class="card" id="card"></address>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="on-dark"><div class="lith lith--sieve" style="height:12px" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <p class="t-small"><span class="l" lang="ar">إعداد</span><span class="l" lang="en">Prepared by</span> <a class="link tap" data-c-href="contact.site" target="_blank" rel="noopener"><bdi>Dev Fact Software</bdi></a></p>
+    <p class="t-small"><span id="foot-valid"></span></p>
+    <button type="button" class="btn btn--sm no-print" onclick="window.print()"><i data-lucide="printer" class="icon"></i><span class="l" lang="ar">اطبع أو احفظ PDF</span><span class="l" lang="en">Print or save as PDF</span></button>
+  </div></footer>
+<noscript><p class="wrap" style="padding-block:24px">للاطلاع على الأسعار والتفاصيل فعّل JavaScript، أو تواصل معنا: <a href="https://wa.me/201020082047">واتساب</a>.</p></noscript>
+
+<script>
+/* =====================================================================
+   CONFIG: every name, price, duration, payment stage, support period,
+   contact and validity date on this page comes from here.
+   Text is {ar, en}. Numbers in {braces} are set in the numeric typeface.
+   ===================================================================== */
+const CONFIG = {
+  client: {
+    person:  {ar:'المهندس إسلام ذكي', en:'Eng. Islam Zaki'},
+    company: {ar:'شركة إسلام ذكي للتعدين والخامات الصناعية', en:'Islam Zaki Mining &amp; Industrial Minerals'}
+  },
+  date: '2026-12-31',
+  validDays: 15,
+  framework: 'Next.js 16',
+  recommended: 'export',
+  tiers: [
+    { id:'launch', price:15000, weeks:2, supportMonths:1, products:10,
+      name:{ar:'الانطلاق', en:'Launch'},
+      forWhom:{ar:'موقع للشركة يعرض منتجاتك ويوصل العميل إليك مباشرة.', en:'A company website that shows your products and puts customers in direct contact with you.'},
+      phases:[
+        [1,{ar:'التصميم وبناء الصفحات',en:'Design and page build'}],
+        [1,{ar:'إدخال المحتوى والاختبار والإطلاق',en:'Content entry, testing and launch'}]] },
+    { id:'technical', price:25000, weeks:3, supportMonths:2, products:20,
+      name:{ar:'البوابة الفنية', en:'Technical Portal'},
+      forWhom:{ar:'لمن يسأله المشتري عن المواصفات قبل السعر.', en:'For when buyers ask about specifications before price.'},
+      phases:[
+        [1,{ar:'التصميم وهيكل بيانات المواصفات',en:'Design and specification data structure'}],
+        [1,{ar:'بناء الصفحات وعارض المواصفات',en:'Page build and spec explorer'}],
+        [1,{ar:'رفع الملفات والاختبار والإطلاق',en:'File upload, testing and launch'}]] },
+    { id:'export', price:55000, weeks:6, supportMonths:3, products:30,
+      name:{ar:'التصدير الذكي', en:'Smart Export'},
+      forWhom:{ar:'لاستقبال طلبات التصدير مكتملة ومتابعتها من مكان واحد.', en:'For receiving complete export requests and following them up in one place.'},
+      phases:[
+        [1,{ar:'التصميم وهيكل البيانات',en:'Design and data structure'}],
+        [2,{ar:'الموقع والبوابة الفنية',en:'Website and technical portal'}],
+        [2,{ar:'طلبات السعر وحاسبة الحاويات ولوحة المتابعة',en:'Quote requests, container estimator and lead dashboard'}],
+        [1,{ar:'الاختبار والتدريب والإطلاق',en:'Testing, training and launch'}]] },
+    { id:'ai', price:110000, weeks:10, supportMonths:6, products:30,
+      name:{ar:'الذكاء الاصطناعي والإدارة', en:'AI and Operations'},
+      forWhom:{ar:'لإدارة المخزون والمبيعات والتصدير من مكان واحد، والرد على أسئلة المشترين من الكتالوج.', en:'For managing inventory, sales and exports in one place, and answering buyers from the catalog.'},
+      phases:[
+        [1,{ar:'التصميم وهيكل البيانات',en:'Design and data structure'}],
+        [2,{ar:'الموقع والبوابة الفنية',en:'Website and technical portal'}],
+        [2,{ar:'طلبات السعر وحاسبة الحاويات ولوحة المتابعة',en:'Quote requests, container estimator and lead dashboard'}],
+        [2,{ar:'الربط مع <bdi>Odoo</bdi> أو بناء لوحة التحكم الشاملة',en:'Odoo integration or custom dashboard build'}],
+        [2,{ar:'المساعد الذكي واختبار إجاباته',en:'AI assistant and answer testing'}],
+        [1,{ar:'الاختبار الشامل والتدريب والإطلاق',en:'Full testing, training and launch'}]] }
+  ],
+  payment: [ // percentages must total 100
+    [40,{ar:'عند توقيع العقد',en:'On signing the contract'}],
+    [40,{ar:'عند تسليم نسخة كاملة للمراجعة',en:'On delivery of a complete version for review'}],
+    [20,{ar:'عند الإطلاق بعد اجتياز اختبارات القبول',en:'At launch, after the acceptance tests pass'}]
+  ],
+  paymentWhy: {ar:'لماذا {40%} مقدمًا؟ لبدء التأسيس الهندسي فورًا في نفس اليوم، وحجز فريق التطوير والبيئة السحابية، وتسليم أول نسخة معاينة حية (<bdi>Staging</bdi>) لمتابعة التقدم أولًا بأول.',en:'Why {40%} upfront? To start the engineering groundwork the same day, reserve the development team and cloud environment, and deliver a first live staging version so you can follow progress as it happens.'},
+  excluded: [
+    {ar:'رسوم تراخيص <bdi>Odoo</bdi> إذا اخترت الربط معه، وتُدفع لأودو مباشرة. لوحة التحكم المخصصة بلا رسوم تراخيص.',en:'Odoo licence fees if you choose Odoo, paid directly to Odoo. The custom dashboard has no licence fees.'},
+    {ar:'رسوم استخدام خدمة الذكاء الاصطناعي، وتتغير حسب عدد الأسئلة.',en:'AI service usage fees, which vary with the number of questions.'},
+    {ar:'تجديد الاستضافة والنطاق بعد السنة الأولى.',en:'Hosting and domain renewal after the first year.'},
+    {ar:'ضريبة القيمة المضافة {14%}، وتُضاف في حال طلب فاتورة ضريبية.',en:'{14%} VAT, added if a tax invoice is requested.'},
+    {ar:'تصوير المنتجات والتحاليل المعملية وترجمة النصوص.',en:'Product photography, laboratory tests and translation of your texts.'},
+    {ar:'تنفيذ الخيارين معًا (<bdi>Odoo</bdi> ولوحة التحكم المخصصة)، أو الربط مع أي نظام آخر، ويُسعَّر منفصلًا.',en:'Building both options together (Odoo and the custom dashboard), or integrating any other system, quoted separately.'}
+  ],
+  supplies: [
+    {ar:'الشعار والاسم الرسمي للشركة بالعربية والإنجليزية.',en:'Your logo and the official company name in Arabic and English.'},
+    {ar:'قائمة المنتجات ونصوصها باللغتين وصورها.',en:'The product list, with texts in both languages and photos.'},
+    {ar:'ملفات <bdi>TDS</bdi> و<bdi>MSDS</bdi> و<bdi>COA</bdi> بصيغة <bdi>PDF</bdi>، من باقة البوابة الفنية فأعلى.',en:'TDS, MSDS and COA files in PDF, from the Technical Portal package up.'},
+    {ar:'أوزان العبوات والموانئ التي تصدّر منها، من باقة التصدير الذكي فأعلى.',en:'Packing weights and the ports you ship from, from the Smart Export package up.'},
+    {ar:'لباقة الذكاء الاصطناعي والإدارة: حساب <bdi>Odoo</bdi> بصلاحية الربط، أو وصف خطوات المخزون والمبيعات والتصدير عندك إذا اخترت لوحة التحكم.',en:'For the AI and Operations package: an Odoo account with integration access, or a description of your inventory, sales and export steps if you choose the dashboard.'},
+    {ar:'شخص واحد من طرفك يراجع ويعتمد.',en:'One person on your side who reviews and approves.'}
+  ],
+  contact: {
+    name:'Hesham Mohamed Youssef', role:'CTO · Team Lead · DevOps Architect',
+    whatsapp:'201020082047', phone:'+201020082047', phoneShown:'+20 102 008 2047',
+    email:'dev.hesham.aladss@gmail.com',
+    github:'https://github.com/HeshamMoYoussef',
+    linkedin:'https://www.linkedin.com/in/devheshamaladss',
+    site:'https://dev-fact.com/', products:'https://dev-fact.com/#products'
+  }
+};
+
+/* ---------- page content ---------- */
+const SECTIONS = [
+  ['benchmark',{ar:'المقارنة',en:'Benchmark'}],['blueprint',{ar:'البنية',en:'Blueprint'}],['record',{ar:'أعمالنا',en:'Track record'}],
+  ['tiers',{ar:'الباقات والأسعار',en:'Packages'}],['questions',{ar:'أسئلة مهمة',en:'Questions'}],['roi',{ar:'العائد',en:'Payback'}],['contact',{ar:'الموافقة والتواصل',en:'Say yes'}]
+];
+const AREAS = {all:{ar:'الكل',en:'All'},speed:{ar:'السرعة',en:'Speed'},security:{ar:'الأمان',en:'Security'},seo:{ar:'الظهور في البحث',en:'SEO'},buyer:{ar:'تجربة المشتري',en:'Buyer experience'}};
+/* [areas, item, observed, target, first tier index] */
+const BENCH = [
+  ['speed',{ar:'ملفات الصفحة الرئيسية',en:'Homepage files'},{ar:'{71} ملف تنسيق و{35} ملف سكربت.',en:'{71} stylesheets and {35} script files.'},{ar:'{3} ملفات تنسيق على الأكثر، وسكربتات لا تتجاوز {200 KB} بعد الضغط.',en:'At most {3} stylesheets, and no more than {200 KB} of compressed scripts.'},0],
+  ['speed',{ar:'سرعة رد الخادم وحجم الصفحة',en:'Server response and page size'},{ar:'{1.7} ثانية حتى وصول أول بايت، ونحو {180 KB} من <bdi>HTML</bdi>.',en:'{1.7 s} to the first byte, and about {180 KB} of HTML.'},{ar:'أول بايت في أقل من {0.8} ثانية، و<bdi>HTML</bdi> أقل من {100 KB}.',en:'First byte in under {0.8 s}, and HTML under {100 KB}.'},0],
+  ['speed',{ar:'ظهور المحتوى الرئيسي على الموبايل (<bdi>LCP</bdi>)',en:'Main content visible on mobile (LCP)'},{ar:'لم نقسه في هذا الاختبار.',en:'Not measured in this test.'},{ar:'أقل من {2.5} ثانية.',en:'Under {2.5 s}.'},0],
+  ['speed security',{ar:'التقنية المستخدمة',en:'Technology'},{ar:'<bdi>WordPress</bdi> مع <bdi>Elementor</bdi> و<bdi>WooCommerce</bdi> و<bdi>Slider Revolution</bdi>.',en:'WordPress with Elementor, WooCommerce and Slider Revolution.'},{ar:`<bdi>${CONFIG.framework}</bdi> للواجهة، ونظام إدارة محتوى منفصل عنها.`,en:`${CONFIG.framework} for the website, with a separate content management system.`},0],
+  ['security',{ar:'ترويسات الحماية في رد الخادم',en:'Security headers in the response'},{ar:'لم يتضمن الرد <bdi>HSTS</bdi> ولا <bdi>CSP</bdi> ولا <bdi>X-Frame-Options</bdi>.',en:'The response carried no HSTS, CSP or X-Frame-Options header.'},{ar:'الترويسات الثلاث موجودة في كل صفحة، ونفحصها قبل التسليم.',en:'All three present on every page, checked before handover.'},0],
+  ['seo',{ar:'وصف الصفحة والبيانات المنظمة',en:'Page description and structured data'},{ar:'لا يوجد وصف تعريفي ولا بيانات منظمة في الصفحة الرئيسية.',en:'No meta description and no structured data on the homepage.'},{ar:'عنوان ووصف لكل صفحة باللغتين، وبيانات منظمة للشركة والمنتجات تجتاز الفحص.',en:'A title and description for every page in both languages, and valid structured data for the company and products.'},1],
+  ['seo buyer',{ar:'كتابة اسم الشركة',en:'Spelling of the company name'},{ar:'يظهر في بعض المواضع <bdi>Alph Bridg</bdi> و<bdi>Alpha Bridg</bdi>.',en:'Appears as "Alph Bridg" and "Alpha Bridg" in places.'},{ar:'الاسم مسجل مرة واحدة في لوحة التحكم، وتقرأه كل الصفحات.',en:'The name is stored once in the admin panel and every page reads it from there.'},0],
+  ['buyer',{ar:'رقم المبيعات',en:'Sales phone number'},{ar:'الرقم المعروض يختلف عن الرقم الذي يُطلب عند الضغط، في عدة صفحات.',en:'The number displayed differs from the number dialled on several pages.'},{ar:'الرقم المعروض هو نفسه الرقم المطلوب، ونختبره في كل صفحة.',en:'The number shown is the number dialled, tested on every page.'},0],
+  ['buyer',{ar:'ملف تعريف الشركة',en:'Company profile'},{ar:'التحميل بعد تعبئة نموذج.',en:'The download sits behind a form.'},{ar:'تحميل مباشر بضغطة واحدة، دون نموذج.',en:'Direct download in one click, with no form.'},0],
+  ['buyer seo',{ar:'مواصفات الخامات',en:'Mineral specifications'},{ar:'تفصيلية لكربونات الكالسيوم. ولا توجد مواصفات رقمية للبنتونيت ورمل السيليكا والكاولين والتلك والفلسبار والجبس.',en:'Detailed for calcium carbonate. No numeric specs for bentonite, silica sand, kaolin, talc, feldspar or gypsum.'},{ar:'جدول رقمي لكل خام ترسل لنا بياناته، مع مقارنة الدرجات وملفات <bdi>TDS</bdi> و<bdi>MSDS</bdi>.',en:'A numeric table for every mineral you give us data for, with grade comparison and TDS and MSDS files.'},1],
+  ['buyer',{ar:'طلب السعر وحساب الحاويات',en:'Quote request and container calculator'},{ar:'لم نجد حاسبة حاويات ولا نموذج طلب سعر مفصلًا في الصفحات التي راجعناها.',en:'No container calculator or structured quote request was found on the pages reviewed.'},{ar:'طلب يحدد الخام والدرجة والكمية والتعبئة والميناء، مع تقدير عدد الحاويات.',en:'A request that captures mineral, grade, quantity, packing and port, with a container estimate.'},2],
+  ['buyer',{ar:'اللغات',en:'Languages'},{ar:'العربية والإنجليزية متاحتان بالفعل.',en:'Arabic and English are already available.'},{ar:'نحافظ على اللغتين، بنفس المحتوى والاتجاه الصحيح لكل لغة.',en:'We keep both, with the same content and the correct reading direction for each.'},0]
+];
+function parseNum(v) {
+  const s = String(v ?? '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',');
+  if (!s) return null;
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) return +s.replace(/,/g, '');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;
+}
+const FEATURES = [ // [first tier index, text]
+  [0,{ar:'موقع للشركة بالعربية والإنجليزية',en:'Company website in Arabic and English'}],
+  [0,{ar:'صفحات المنتجات',en:'Product pages'}],
+  [0,{ar:'لوحة تحكم لتعديل المحتوى',en:'Admin panel for editing content'}],
+  [0,{ar:'واتساب ونماذج تواصل',en:'WhatsApp and contact forms'}],
+  [0,{ar:'استضافة سحابية وشهادة <bdi>SSL</bdi> ونطاق <bdi dir="ltr">.com</bdi>، مجانًا للسنة الأولى',en:'Cloud hosting, SSL and a .com domain, free for the first year'}],
+  [1,{ar:'عارض المواصفات الفنية',en:'Specification explorer'}],
+  [1,{ar:'تحميل ملفات <bdi>TDS</bdi> و<bdi>MSDS</bdi> و<bdi>COA</bdi>',en:'TDS, MSDS and COA downloads'}],
+  [1,{ar:'مقارنة الدرجات',en:'Grade comparison'}],
+  [1,{ar:'تهيئة الصفحات لمحركات البحث',en:'SEO structure'}],
+  [2,{ar:'نظام طلبات عرض السعر',en:'Quote request engine'}],
+  [2,{ar:'حاسبة تقدير الحاويات',en:'Container estimator'}],
+  [2,{ar:'طلب العينات',en:'Sample requests'}],
+  [2,{ar:'لوحة متابعة الطلبات',en:'Lead dashboard'}],
+  [3,{ar:'مساعد ذكي يجيب من الكتالوج، للقراءة فقط',en:'Read-only AI assistant over the catalog'}],
+  [3,{ar:'ربط متكامل مع نظام <bdi>Odoo</bdi> أو بناء لوحة تحكم شاملة لإدارة المخزون والمبيعات والتصدير',en:'Full Odoo ERP integration OR a custom all-in-one Inventory, Sales &amp; Export Management Dashboard'}]
+];
+const NODES = [
+  {id:'next',tier:0,name:{ar:`واجهة الموقع: <bdi>${CONFIG.framework}</bdi>`,en:`Website: ${CONFIG.framework}`},sub:{ar:'<bdi>App Router</bdi>، وصفحات تُقدَّم من أقرب خادم للمشتري',en:'App Router, with pages served from the edge near the buyer'},
+   does:{ar:'نجهز صفحات المنتجات مسبقًا ونوزعها على شبكة خوادم (<bdi>Edge</bdi>)، فتصل إلى المشتري من موقع قريب منه. ونحدد لغة الزائر على الخادم قبل وصول الصفحة. وعند تعديل منتج تتحدث صفحته دون إعادة بناء الموقع كله.',en:'Product pages are prepared in advance and delivered from an edge network, so they reach the buyer from a nearby location. Language is resolved on the server before the page arrives. When you edit a product, its page refreshes without rebuilding the whole site.'},
+   need:{ar:'الشعار واسم نطاق <bdi dir="ltr">.com</bdi> متاح للحجز. ونسلّم الموقع على إصدار يتلقى تحديثات أمنية وقت التسليم.',en:'Your logo and a .com name that is available to register. We hand over on a version that is receiving security updates at that time.'}},
+  {id:'rfq',tier:2,name:{ar:'طلبات السعر والتصدير',en:'RFQ and export engine'},sub:{ar:'الكمية والتعبئة والميناء',en:'Quantity, packing, port'},
+   does:{ar:'يختار المشتري الخام والدرجة والكمية والتعبئة والميناء، ويرى تقديرًا لعدد الحاويات. يصلك الطلب مرتبًا في لوحة المتابعة، ومعه طلب العينة إن وُجد.',en:'The buyer chooses mineral, grade, quantity, packing and port, and sees an estimated container count. The request reaches your lead dashboard in order, with any sample request attached.'},
+   need:{ar:'أوزان العبوات والموانئ وشروط التسليم التي تعمل بها.',en:'Your packing weights, ports and delivery terms.'}},
+  {id:'cms',tier:0,name:{ar:'إدارة المحتوى',en:'Headless CMS'},sub:{ar:'لوحة تحكم لفريقك',en:'Admin panel for your team'},
+   does:{ar:'يعدل فريقك المنتجات والنصوص والصور وأرقام التواصل باللغتين دون مبرمج. كل معلومة تُكتب مرة واحدة وتظهر في كل مكان.',en:'Your team edits products, texts, photos and contact numbers in both languages without a developer. Each fact is entered once and appears everywhere.'},
+   need:{ar:'النصوص والصور، وأسماء من لهم حق التعديل.',en:'Texts, photos, and the names of those allowed to edit.'}},
+  {id:'portal',tier:1,name:{ar:'بوابة <bdi>TDS</bdi> و<bdi>COA</bdi>',en:'TDS / COA portal'},sub:{ar:'المواصفات والشهادات',en:'Specifications and certificates'},
+   does:{ar:'يبحث المشتري في المواصفات، ويقارن الدرجات، ويحمّل ملفات <bdi>TDS</bdi> و<bdi>MSDS</bdi> وشهادات التحليل (<bdi>COA</bdi>) التي ترفعها أنت.',en:'Buyers search specifications, compare grades, and download the TDS, MSDS and certificates of analysis (COA) that you upload.'},
+   need:{ar:'الملفات ونتائج المعمل. لا ننشر رقمًا لم يأتِ منك.',en:'The files and lab results. We publish no figure that did not come from you.'}},
+  {id:'ai',tier:3,name:{ar:'المساعد الذكي',en:'AI assistant'},sub:{ar:'يقرأ الكتالوج فقط',en:'Reads the catalog only'},
+   does:{ar:'يسأل المشتري بلغته: «عندكم كاولين للسيراميك؟» فيجيب المساعد من بيانات الكتالوج. الفكرة نفسها طبقناها في «هادي» داخل <bdi>Naqlera</bdi>: إجابات من بيانات الشركة، للقراءة فقط. ما ليس في الكتالوج يحوله إلى فريقك.',en:'A buyer asks in plain words, "Do you have kaolin for ceramics?", and the assistant answers from the catalog. It follows the approach of Hadi, our assistant inside Naqlera: answers from the company\'s own data, read-only. Anything outside the catalog goes to your team.'},
+   need:{ar:'كتالوج مكتمل، وحساب لدى مزود الخدمة. رسوم الاستخدام خارج السعر.',en:'A complete catalog and an account with the AI provider. Usage fees are outside the price.'}},
+  {id:'odoo',tier:3,name:{ar:'<bdi>Odoo</bdi> أو لوحة تحكم شاملة',en:'Odoo or custom dashboard'},sub:{ar:'المخزون والمبيعات والتصدير',en:'Inventory, sales, export'},
+   does:{ar:'ربط متكامل مع نظام <bdi>Odoo</bdi> أو بناء لوحة تحكم شاملة لإدارة المخزون والمبيعات والتصدير. أنت تختار أحدهما، ويصل إليه طلب السعر من الموقع دون إعادة كتابته. نكتب نطاق الخيار الذي تختاره في العقد قبل البدء.',en:'Full Odoo ERP integration OR a custom all-in-one Inventory, Sales &amp; Export Management Dashboard. You choose one, and quote requests from the website reach it without retyping. The scope of your choice is written into the contract before work starts.'},
+   need:{ar:'اشتراك <bdi>Odoo</bdi> يسمح بالربط ورسوم تراخيصه خارج السعر، أو شرح لخطوات عملك الحالية إذا اخترت لوحة التحكم.',en:'An Odoo subscription that allows integration, with licence fees outside the price, or a walkthrough of how you work today if you choose the dashboard.'}}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const nums = s => s.replace(/\{([^}]+)\}/g,'<bdi dir="ltr" class="num">$1</bdi>');
+const T = o => `<span class="l" lang="ar">${nums(o.ar)}</span><span class="l" lang="en">${nums(o.en)}</span>`;
+const money = n => Math.round(n).toLocaleString('en-US');
+const N = n => `<bdi dir="ltr" class="num">${n}</bdi>`;
+const price = n => `${N(money(n))} ${T({ar:'جنيه',en:'EGP'})}`;
+const ic = n => `<i data-lucide="${n}" class="icon" aria-hidden="true"></i>`;
+const count = (n,ar,en) => ({ar: n===1?ar[0]:n===2?ar[1]:n<=10?`{${n}} ${ar[2]}`:`{${n}} ${ar[3]}`, en:`{${n}} ${n===1?en:en+'s'}`});
+const weeks = n => count(n,['أسبوع واحد','أسبوعان','أسابيع','أسبوعًا'],'week');
+const months = n => count(n,['شهر واحد','شهران','أشهر','شهرًا'],'month');
+const MONTHS = {ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const dateText = (add=0) => {const d=new Date(CONFIG.date+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+add);
+  const f=l=>`{${d.getUTCDate()}} ${MONTHS[l][d.getUTCMonth()]} {${d.getUTCFullYear()}}`; return {ar:f('ar'),en:f('en')}};
+const plain = s => s.replace(/<[^>]+>|[{}]/g,'');
+const TIERS = CONFIG.tiers, tierOf = id => TIERS.find(t=>t.id===id), IDS = TIERS.map(t=>t.id);
+const perTier = f => ({ar:TIERS.map(t=>`${t.name.ar}: ${f(t).ar}`).join('، '),en:TIERS.map(t=>`${t.name.en}: ${f(t).en}`).join(', ')});
+const fromTier = i => i ? `<span class="from">${T({ar:`من باقة ${TIERS[i].name.ar} ({${money(TIERS[i].price)}})`,en:`From ${TIERS[i].name.en} ({${money(TIERS[i].price)}})`})}</span>` : '';
+
+const QUESTIONS = [
+  [{ar:'من يُدخل المحتوى، وكم منتجًا؟',en:'Who enters the content, and for how many products?'},{ar:'الموقع الفارغ لا يبيع.',en:'An empty website does not sell.'},
+   {ar:`نحن ندخل ما ترسله لنا. الحد الأقصى للمنتجات: ${perTier(t=>({ar:`{${t.products}}`,en:''})).ar}. وبعدها يضيف فريقك ما يشاء من لوحة التحكم.`,en:`We enter what you send us. Product limit: ${perTier(t=>({ar:'',en:`{${t.products}}`})).en}. After that, your team can add as many as it likes from the admin panel.`}],
+  [{ar:'من يكتب النسخة الإنجليزية؟',en:'Who writes the English version?'},{ar:'الترجمة الآلية لمصطلحات الخامات قد تغير المعنى.',en:'Machine translation can change the meaning of mineral terms.'},
+   {ar:'نكتب نحن نصوص الواجهة والأزرار والنماذج باللغتين. أما نصوص الشركة والمنتجات فترسلها باللغتين، وإن احتجت ترجمتها نسعّرها لك منفصلة قبل البدء.',en:'We write the interface, buttons and forms in both languages. You supply company and product texts in both; if you need translation, we quote it separately before starting.'}],
+  [{ar:'كم مدة الدعم بعد الإطلاق، وماذا يشمل؟',en:'How long is support after launch, and what does it cover?'},{ar:'«دعم مجاني» دون مدة مكتوبة يصعب الاعتماد عليه.',en:'"Free support" with no written period is hard to rely on.'},
+   {ar:`${perTier(t=>months(t.supportMonths)).ar}. يشمل إصلاح الأعطال في ما بنيناه والرد على أسئلة فريقك. الإضافات الجديدة تُسعَّر منفصلة.`,en:`${perTier(t=>months(t.supportMonths)).en}. It covers fixing faults in what we built and answering your team's questions. New features are quoted separately.`}],
+  [{ar:'هل يستطيع المشتري تحميل ملفات المواصفات؟',en:'Can buyers download data sheets?'},{ar:'المشتري الصناعي يطلب <bdi>TDS</bdi> و<bdi>MSDS</bdi> قبل أن يناقش السعر.',en:'Industrial buyers ask for TDS and MSDS files before discussing price.'},
+   {ar:`نعم، من باقة ${TIERS[1].name.ar} فأعلى. باقة ${TIERS[0].name.ar} تعرض صفحات المنتجات دون بوابة ملفات.`,en:`Yes, from ${TIERS[1].name.en} up. ${TIERS[0].name.en} has product pages but no document portal.`}],
+  [{ar:'هل يستقبل الموقع طلب سعر مفصلًا؟',en:'Does the site take a structured quote request?'},{ar:'رسالة «كم السعر؟» تحتاج عدة ردود قبل أن تستطيع التسعير.',en:'A message saying "How much?" takes several replies before you can quote.'},
+   {ar:`نعم، من باقة ${TIERS[2].name.ar} فأعلى، مع حاسبة الحاويات وطلب العينات. الباقتان الأوليان فيهما واتساب ونماذج تواصل عادية.`,en:`Yes, from ${TIERS[2].name.en} up, with the container estimator and sample requests. The first two packages have WhatsApp and standard contact forms.`}],
+  [{ar:'من يملك الكود والحسابات بعد السداد؟',en:'Who owns the code and accounts after payment?'},{ar:'بدون الكود لا يمكنك تغيير الشركة المنفذة لاحقًا.',en:'Without the code, you cannot change supplier later.'},
+   {ar:'الكود ملكك في كل الباقات، ونسلّمه لك. ويُسجَّل النطاق والاستضافة باسمك من السنة الأولى المجانية.',en:'The code is yours in every package, and we hand it over. The domain and hosting are registered in your name from the free first year.'}],
+  [{ar:'كم سأدفع كل سنة بعد ذلك؟',en:'What will I pay every year after that?'},{ar:'سعر البداية ليس التكلفة كلها.',en:'The starting price is not the whole cost.'},
+   {ar:'السنة الأولى: الاستضافة و<bdi>SSL</bdi> والنطاق مجانًا في كل الباقات. بعدها تدفع تجديد النطاق والاستضافة. وتُضاف رسوم الذكاء الاصطناعي في الباقة الأخيرة فقط، ومعها تراخيص <bdi>Odoo</bdi> إن اخترته. نكتب لك التقدير السنوي قبل التوقيع. ولا نأخذ رسومًا سنوية على استخدام الكود.',en:'First year: hosting, SSL and domain are free in every package. After that you pay the domain and hosting renewals. The last package also has AI usage fees, plus Odoo licences if you choose Odoo. We give you the yearly estimate in writing before you sign. We charge no yearly fee for using the code.'}]
+];
+
+/* ---------- render (runs without any CDN) ---------- */
+function render(){
+  const get = p => p.split('.').reduce((o,k)=>o[k],CONFIG);
+  document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=T(get(e.dataset.c)));
+  document.querySelectorAll('[data-c-href]').forEach(e=>e.href=get(e.dataset.cHref));
+  const rec = tierOf(CONFIG.recommended), first=TIERS[0], last=TIERS[TIERS.length-1];
+
+  document.querySelectorAll('.nav__links,.drawer__body').forEach(n=>n.innerHTML=SECTIONS.map(([id,t])=>`<a class="nav__link" href="#${id}">${T(t)}</a>`).join(''));
+  $('#index-list').innerHTML = SECTIONS.map(([id,t],i)=>`<li><a href="#${id}"><span class="num" aria-hidden="true">0${i+1}</span>${T(t)}</a></li>`).join('');
+
+  const fact=(k,v)=>`<div><dt>${T(k)}</dt><dd>${v}</dd></div>`;
+  $('#cover-facts').innerHTML =
+    fact({ar:'مقدم إلى',en:'Prepared for'},T(CONFIG.client.person))+
+    fact({ar:'إعداد',en:'Prepared by'},`<bdi>${CONFIG.contact.name}</bdi>`)+
+    fact({ar:'التاريخ',en:'Date'},T(dateText()))+
+    fact({ar:'الأسعار',en:'Prices'},T({ar:`من {${money(first.price)}} إلى {${money(last.price)}} جنيه`,en:`{${money(first.price)}} to {${money(last.price)}} EGP`}))+
+    fact({ar:'الباقة المرشحة لك',en:'Recommended package'},T({ar:`${rec.name.ar}، {${money(rec.price)}} جنيه`,en:`${rec.name.en}, {${money(rec.price)}} EGP`}))+
+    fact({ar:'العرض سارٍ حتى',en:'Valid until'},T({ar:`${dateText(CONFIG.validDays).ar} ({${CONFIG.validDays}} يومًا)`,en:`${dateText(CONFIG.validDays).en} ({${CONFIG.validDays}} days)`}));
+  $('#foot-valid').innerHTML = T({ar:`عرض بتاريخ ${dateText().ar}، سارٍ حتى ${dateText(CONFIG.validDays).ar}`,en:`Proposal dated ${dateText().en}, valid until ${dateText(CONFIG.validDays).en}`});
+
+  $('#bench-filters').innerHTML = Object.entries(AREAS).map(([k,t])=>`<button type="button" class="chip" :aria-pressed="f==='${k}'" @click="f='${k}'">${T(t)}</button>`).join('');
+  const nBench = k => BENCH.filter(r=>k==='all'||r[0].split(' ').includes(k)).length;
+  $('#bench-count').innerHTML = Object.keys(AREAS).map(k=>`<span :class="{off:f!=='${k}'}" class="${k==='all'?'':'off'}">${T({ar:`عدد البنود المعروضة: {${nBench(k)}}`,en:`Items shown: {${nBench(k)}}`})}</span>`).join('');
+  $('#bench-body').innerHTML = BENCH.map(([a,item,obs,tar,tier])=>`<tr role="row" :class="{off:f!=='all'&&!'${a}'.split(' ').includes(f)}">
+    <th scope="row" role="rowheader">${T(item)}</th>
+    <td role="cell"><span class="lbl" aria-hidden="true">${T({ar:'الموقع المرجعي',en:'Reference site'})}</span>${T(obs)}</td>
+    <td role="cell"><span class="lbl" aria-hidden="true">${T({ar:'المستهدف في منصتك',en:'Target for your platform'})}</span>${T(tar)}${fromTier(tier)}</td></tr>`).join('');
+
+  $('#arch').innerHTML = `<div class="arch__end">${T({ar:'المشتري، من الموبايل أو الكمبيوتر',en:'The buyer, on a phone or computer'})}</div>`+NODES.map(n=>`<div class="arch__cell">
+    <button type="button" class="node node--${n.id}" aria-controls="d-${n.id}" :aria-expanded="n==='${n.id}'" @click="n='${n.id}'" @focus="n='${n.id}'"><b>${T(n.name)}</b><span class="t-small">${T(n.sub)}</span><span class="t-tag">${n.tier?T({ar:`من باقة {${money(TIERS[n.tier].price)}}`,en:`From the {${money(TIERS[n.tier].price)}} package`}):T({ar:'في كل الباقات',en:'In every package'})}</span></button>
+    <div class="detail" id="d-${n.id}" :class="{off:n!=='${n.id}'}"><h3 class="t-h3">${T(n.name)}</h3><dl><div><dt>${T({ar:'ماذا يفعل',en:'What it does'})}</dt><dd>${T(n.does)}</dd></div><div><dt>${T({ar:'ما نحتاجه منك',en:'What we need from you'})}</dt><dd>${T(n.need)}</dd></div><div><dt>${T({ar:'الباقات',en:'Packages'})}</dt><dd>${T({ar:TIERS.slice(n.tier).map(t=>t.name.ar).join('، '),en:TIERS.slice(n.tier).map(t=>t.name.en).join(', ')})}</dd></div></dl></div></div>`).join('');
+
+  $('#tier-cards').innerHTML = TIERS.map((t,i)=>{const pick=t.id===CONFIG.recommended; return `<article class="tier ${pick?'tier--pick on-dark':''}">
+    ${pick?`<p class="t-tag" style="color:var(--accent-text)">${T({ar:'الباقة الموصى بها',en:'Recommended'})}</p>`:''}
+    <h3 class="t-h3">${T(t.name)}</h3>
+    <p class="tier__price">${N(money(t.price))} <span class="t-small">${T({ar:'جنيه',en:'EGP'})}</span></p>
+    <p class="t-small tier__for">${T(t.forWhom)}</p>
+    <ul class="tier__list">${i?`<li><strong>${T({ar:`كل ما في ${TIERS[i-1].name.ar}، ومعه:`,en:`Everything in ${TIERS[i-1].name.en}, plus:`})}</strong></li>`:''}${FEATURES.filter(f=>f[0]===i).map(f=>`<li>${ic('check')}<span>${T(f[1])}</span></li>`).join('')}</ul>
+    <p class="t-small tier__meta">${T({ar:`التنفيذ: ${weeks(t.weeks).ar}. الدعم: ${months(t.supportMonths).ar}.`,en:`Delivery: ${weeks(t.weeks).en}. Support: ${months(t.supportMonths).en}.`})}</p>
+    <button type="button" class="btn ${pick?'btn--primary':''} no-print" data-pick="${t.id}" :aria-pressed="$store.ui.tier==='${t.id}'" @click="$store.ui.pick('${t.id}')"><span class="offt">${T({ar:`اختر ${t.name.ar}`,en:`Choose ${t.name.en}`})}</span><span class="on">${ic('check')}${T({ar:'الباقة المختارة',en:'Selected'})}</span></button></article>`}).join('');
+
+  $('#picker-list').innerHTML = FEATURES.map((f,i)=>`<label class="check"><input type="checkbox" value="${i}" x-model="need"><span>${T(f[1])}</span></label>`).join('');
+  $('#picker-out').innerHTML = `<p :class="{off:best()>=0}">${T({ar:'حدد ميزة واحدة على الأقل لنرشح لك الباقة.',en:'Tick at least one feature to see the package that covers it.'})}</p>`+
+    TIERS.map((t,i)=>`<div class="stack off" :class="{off:best()!==${i}}"><p class="t-small">${T({ar:'أقل باقة تغطي ما حددته',en:'Lowest package that covers your choices'})}</p><p class="t-h3">${T(t.name)}</p><p class="tier__price">${price(t.price)}</p>
+      <p class="t-small">${T({ar:'الميزات التي تتطلب هذه الباقة:',en:'Features that need this package:'})} ${FEATURES.map((f,k)=>f[0]===i?`<span :class="{off:!need.includes('${k}')}">${T(f[1])}. </span>`:'').join('')}</p>
+      <button type="button" class="btn" :aria-pressed="$store.ui.tier==='${t.id}'" @click="$store.ui.pick('${t.id}')"><span class="offt">${T({ar:'اختر هذه الباقة',en:'Choose this package'})}</span><span class="on">${ic('check')}${T({ar:'الباقة المختارة',en:'Selected'})}</span></button></div>`).join('');
+
+  const cls = t => t.id===CONFIG.recommended?' class="pick"':'';
+  const row = (h,f) => `<tr><th scope="row">${T(h)}</th>${TIERS.map((t,i)=>`<td data-t="${t.id}"${cls(t)}>${f(t,i)}</td>`).join('')}</tr>`;
+  $('#matrix').innerHTML = `<thead><tr><th scope="col">${T({ar:'الميزة',en:'Feature'})}</th>${TIERS.map(t=>`<th scope="col" data-t="${t.id}"${cls(t)}>${T(t.name)}${t.id===CONFIG.recommended?`<small>${T({ar:'الموصى بها',en:'Recommended'})}</small>`:''}</th>`).join('')}</tr></thead><tbody>`+
+    row({ar:'السعر بالجنيه المصري',en:'Price, EGP'},t=>`<strong>${N(money(t.price))}</strong>`)+
+    FEATURES.map(f=>row(f[1],(t,i)=>i>=f[0]?`<span class="y">${ic('check')}${T({ar:'مشمول',en:'Included'})}</span>`:`<span class="nn">${ic('minus')}${T({ar:'غير مشمول',en:'Not included'})}</span>`)).join('')+
+    row({ar:'منتجات ندخلها نحن، حد أقصى',en:'Products we enter, maximum'},t=>N(t.products))+
+    row({ar:'مدة التنفيذ',en:'Delivery time'},t=>T(weeks(t.weeks)))+
+    row({ar:'الدعم بعد الإطلاق',en:'Support after launch'},t=>T(months(t.supportMonths)))+'</tbody>';
+
+  $('#plans').innerHTML = TIERS.map(t=>{let at=0; const ph=t.phases.map(([w,l])=>{const a=at+1,b=at+w,s=at/t.weeks,e=b/t.weeks; at=b;
+      return `<li class="phase"><span>${T(l)}</span><span class="t-small">${T(a===b?{ar:`الأسبوع {${a}}`,en:`Week {${a}}`}:{ar:`الأسابيع {${a}–${b}}`,en:`Weeks {${a}–${b}}`})}</span><div class="span" aria-hidden="true"><i style="--a:${s};--b:${e}"></i></div></li>`}).join('');
+    return `<div class="plan${t.id===CONFIG.recommended?'':' off'}" :class="{off:view!=='${t.id}'}"><h4 class="t-h3 plan__name">${T(t.name)}: ${price(t.price)}</h4><div class="plan__grid">
+      <div><p class="t-small">${T({ar:`نبدأ التأسيس يوم استلام الدفعة الأولى. مدة التنفيذ ${weeks(t.weeks).ar}، وتُحسب من اكتمال الدفعة والمحتوى.`,en:`Groundwork starts the day the first payment arrives. Delivery takes ${weeks(t.weeks).en}, counted once we have both the payment and the content.`})}</p><ol>${ph}</ol></div>
+      <div><table class="spec"><caption class="t-small">${T({ar:'الدفعات بالجنيه المصري',en:'Payments in EGP'})}</caption><tbody>${CONFIG.payment.map(([p,l])=>`<tr><th scope="row">${T(l)}</th><td>${N(p+'%')}</td><td><strong>${N(money(t.price*p/100))}</strong></td></tr>`).join('')}</tbody></table><p class="t-small mt-s pay-why">${T(CONFIG.paymentWhy)}</p>
+      <p class="t-small mt-s">${T({ar:`الدعم بعد الإطلاق: ${months(t.supportMonths).ar}.`,en:`Support after launch: ${months(t.supportMonths).en}.`})}</p></div></div></div>`}).join('');
+
+  const li = a => a.map(x=>`<li>${T(x)}</li>`).join('');
+  $('#excluded').innerHTML = li(CONFIG.excluded); $('#supplies').innerHTML = li(CONFIG.supplies);
+
+  $('#qs').innerHTML = QUESTIONS.map(([q,w,a],i)=>`<li><div><label class="check"><input type="checkbox" value="${i}" x-model="done"><span class="t-h3">${T(q)}</span></label><p class="t-small mt-s">${T(w)}</p></div><div class="ans"><p class="t-tag">${T({ar:'إجابتنا',en:'Our answer'})}</p><p>${T(a)}</p></div></li>`).join('');
+
+  document.querySelectorAll('[data-seg]').forEach(s=>{const v=s.dataset.seg, cur=v==='store'?'$store.ui.tier':v;
+    s.innerHTML=IDS.map(id=>`<button type="button" :aria-pressed="${cur}==='${id}'" @click="${v==='store'?`$store.ui.pick('${id}')`:`${v}='${id}'`}">${T(tierOf(id).name)}<br>${N(money(tierOf(id).price))}</button>`).join('')});
+
+  $('#steps').innerHTML = [
+    {ar:'اختر الباقة وأرسل لنا الرسالة.',en:'Choose the package and send us the message.'},
+    {ar:'نرسل لك عقدًا فيه نطاق العمل واختبارات القبول والمواعيد مكتوبة.',en:'We send you a contract with the scope, acceptance tests and dates in writing.'},
+    {ar:`بعد التوقيع تسدد الدفعة الأولى ({${CONFIG.payment[0][0]}%}) ونبدأ.`,en:`After signing, you pay the first instalment ({${CONFIG.payment[0][0]}%}) and we start.`}
+  ].map(x=>`<li><span>${T(x)}</span></li>`).join('');
+
+  const c=CONFIG.contact, link=(href,icon,label,val)=>`<a href="${href}" ${href.startsWith('http')?'target="_blank" rel="noopener"':''}>${icon}<span>${T(label)}<br><bdi dir="ltr" class="t-small">${val}</bdi></span></a>`;
+  const brand={github:'M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2',linkedin:'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'};
+  const svg=k=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${brand[k]}"/></svg>`;
+  $('#card').innerHTML = `<div class="card__top"><p class="t-h3"><bdi lang="en">${c.name}</bdi></p><p class="t-small"><bdi dir="ltr" lang="en">${c.role}</bdi></p></div>`+
+    link(`tel:${c.phone}`,ic('phone'),{ar:'اتصال',en:'Call'},c.phoneShown)+
+    link(`mailto:${c.email}`,ic('mail'),{ar:'البريد الإلكتروني',en:'Email'},c.email)+
+    link(c.linkedin,svg('linkedin'),{ar:'<bdi>LinkedIn</bdi>',en:'LinkedIn'},c.linkedin.replace('https://www.',''))+
+    link(c.github,svg('github'),{ar:'<bdi>GitHub</bdi>',en:'GitHub'},c.github.replace('https://',''))+
+    link(c.site,ic('globe'),{ar:'موقع <bdi>Dev Fact</bdi>',en:'Dev Fact website'},'dev-fact.com')+
+    link(c.products,ic('package'),{ar:'منتجاتنا',en:'Our products'},'dev-fact.com/#products');
+}
+
+/* ---------- state shared outside Alpine ---------- */
+const DF = {
+  lang:'ar', tier:CONFIG.recommended, asked:0,
+  setLang(l){ this.lang=l; const h=document.documentElement; h.lang=l; h.dir=l==='ar'?'rtl':'ltr';
+    document.title = l==='ar'?`عرض Dev Fact Software إلى ${CONFIG.client.person.ar}`:`Dev Fact Software proposal for ${CONFIG.client.person.en}`;
+    document.querySelectorAll('[data-aria-ar]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('data-aria-'+l)));
+    const b=$('#lang-btn'); b.textContent=l==='ar'?'English':'العربية'; b.lang=l==='ar'?'en':'ar';
+    if(window.Alpine&&Alpine.store('ui')) Alpine.store('ui').lang=l; },
+  toggleLang(){ this.setLang(this.lang==='ar'?'en':'ar') },
+  message(){ const t=tierOf(this.tier); return `السلام عليكم م. هشام، أنا ${CONFIG.client.person.ar}. اطلعت على عرض Dev Fact بتاريخ ${plain(dateText().ar)}، وأرغب في باقة «${t.name.ar}» بسعر ${money(t.price)} جنيه مصري. ما الخطوة التالية؟`; },
+  sync(){ const t=tierOf(this.tier), m=this.message();
+    $('#wa-text').textContent=m;
+    document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${CONFIG.contact.whatsapp}?text=${encodeURIComponent(m)}`);
+    $('#chosen-text').innerHTML=T({ar:`الباقة المختارة: ${t.name.ar}، {${money(t.price)}} جنيه.`,en:`Selected package: ${t.name.en}, {${money(t.price)}} EGP.`});
+    document.querySelectorAll('[data-chosen-name]').forEach(e=>e.innerHTML=T({ar:`باقة ${t.name.ar}`,en:`the ${t.name.en} package`})); },
+  qCount(n){ $('#q-count').innerHTML=T({ar:`حصلت على إجابة مكتوبة عن {${n}} من {${QUESTIONS.length}}. ضع علامة عند كل سؤال أُجيب عنه.`,en:`Written answers received: {${n}} of {${QUESTIONS.length}}. Tick each question once it has been answered.`}); }
+};
+render(); DF.sync(); DF.qCount(0);
+DF.setLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'ar');
+
+document.addEventListener('alpine:init',()=>{
+  Alpine.store('ui',{lang:DF.lang, tier:DF.tier, pick(id){this.tier=id; DF.tier=id; DF.sync()}});
+  Alpine.data('picker',()=>({need:[], best(){return this.need.length?Math.max(...this.need.map(i=>FEATURES[i][0])):-1}}));
+  Alpine.data('roi',()=>({enq:'',conv:'',mar:'',imp:0,
+    num(k){return parseNum(this[k])},
+    bad(k){if(String(this[k]??'').trim()==='')return false; const v=this.num(k); return !(v>=0)||(k==='conv'&&v>100)},
+    over(){return this.num('conv')*(1+this.imp/100)>100},
+    err(){const ar=Alpine.store('ui').lang==='ar';
+      if(this.bad('enq')||this.bad('mar')) return ar?'اكتب رقمًا موجبًا، مثل 40.':'Enter a positive number, such as 40.';
+      if(this.bad('conv')) return ar?'اكتب نسبة بين 0 و100.':'Enter a percentage between 0 and 100.';
+      if(this.over()) return ar?'بهذه الزيادة يتجاوز عدد الطلبيات عدد الاستفسارات. قلل نسبة الزيادة.':'With this increase, orders would exceed enquiries. Lower the increase.';
+      return ''},
+    ready(){return ['enq','conv','mar'].every(k=>this.num(k)>0)&&!this.err()},
+    out(){ if(!this.ready()) return {orders:'–',margin:'–',months:'–'};
+      const o=this.num('enq')*this.num('conv')/100*this.imp/100, m=o*this.num('mar'), p=tierOf(Alpine.store('ui').tier).price;
+      return {orders:o.toLocaleString('en-US',{maximumFractionDigits:2}),margin:money(m),months:m>0?(p/m).toLocaleString('en-US',{maximumFractionDigits:1}):'–'} },
+    hint(){const ar=Alpine.store('ui').lang==='ar';
+      if(!this.ready()) return ar?'املأ الخانات الثلاث لترى الناتج.':'Fill in the three fields to see the result.';
+      if(!this.imp) return ar?'الزيادة المتوقعة الآن صفر. حرّك المؤشر إلى النسبة التي تراها واقعية.':'The expected increase is zero. Move the slider to the figure you consider realistic.';
+      return ar?'تقدير من أرقامك، وليس وعدًا.':'An estimate from your figures, not a promise.'}
+  }));
+});
+const icons=()=>window.lucide&&lucide.createIcons();
+document.addEventListener('DOMContentLoaded',icons);
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
+</body>
+</html>
